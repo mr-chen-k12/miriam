@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saxon Math Intermediate 4 — Lesson 60 Solutions</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    packages: {'[+]': ['ams']}
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card-bg: #ffffff;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #dbeafe;
+    --text: #1e293b;
+    --muted: #64748b;
+    --solution-bg: #f8fafc;
+    --answer-bg: #ecfdf5;
+    --answer-border: #10b981;
+    --answer-text: #065f46;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 24px 16px 64px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 28px 32px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+  .global-controls {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.2);
+  }
+  .btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+  .btn-header {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+  }
+  .btn-header:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+  .section-banner {
+    background-color: var(--primary-light);
+    border-left: 5px solid var(--primary);
+    color: var(--primary);
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 32px 0 18px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .question-card {
+    background-color: var(--card-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .q-badge {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .q-tag {
+    display: inline-block;
+    background-color: #e0e7ff;
+    color: #3730a3;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .question-text {
+    font-size: 1.05rem;
+    margin: 6px 0 14px;
+  }
+  .sub-list {
+    margin: 8px 0 12px 20px;
+    padding: 0;
+  }
+  .sub-list li {
+    margin-bottom: 6px;
+  }
+  .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 240px));
+    gap: 8px 24px;
+    margin: 10px 0 14px 12px;
+    font-weight: 500;
+  }
+  .diagram-box {
+    margin: 14px 0;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: inline-block;
+  }
+  .solution-panel {
+    display: none;
+    margin-top: 16px;
+    padding: 18px 20px;
+    background-color: var(--solution-bg);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+  }
+  .solution-panel.visible {
+    display: block;
+    animation: fadeIn 0.2s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .final-answer {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background-color: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    color: var(--answer-text);
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  table.math-table {
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.98rem;
+  }
+  table.math-table th, table.math-table td {
+    border: 1px solid #94a3b8;
+    padding: 7px 16px;
+    text-align: center;
+  }
+  table.math-table th {
+    background-color: #e2e8f0;
+    color: #0f172a;
+  }
+  .compare-circle {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid #334155;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+  @media print {
+    .btn, .global-controls {
+      display: none !important;
+    }
+    .solution-panel {
+      display: block !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Saxon Math Intermediate 4 — Lesson 60</h1>
+      <p>Sequential Step-by-Step Solutions &amp; Interactive Review (Pages 384–386)</p>
+    </div>
+    <div class="global-controls">
+      <button class="btn btn-header" onclick="toggleAll(true)">Show All Answers</button>
+      <button class="btn btn-header" onclick="toggleAll(false)">Hide All Answers</button>
+    </div>
+  </header>
+
+  <div class="section-banner">Lesson Practice (Page 384)</div>
+
+  <!-- Connect -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">Connect</span><span class="q-tag">Reasoning</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Explain how to solve the equation $3m = 24$.
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>In the equation $3m = 24$, the number $3$ and the variable $m$ are factors whose product is $24$. To find an unknown factor, we divide the product ($24$) by the known factor ($3$):</p>
+      $$m = \frac{24}{3} = 8$$
+      <p>We can check our work by substituting $m = 8$ back into the original equation: $3 \times 8 = 24$, which is true.</p>
+      <div class="final-answer">Answer: Divide the product $24$ by the known factor $3$ to get $m = 8$.</div>
+    </div>
+  </div>
+
+  <!-- Lesson Practice a, b, c -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">Lesson Practice (a–c)</span><span class="q-tag">Formulate</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Write and solve an equation for each problem.
+      <ol type="a" class="sub-list">
+        <li>Javier can sharpen $5$ pencils in a minute. How long will it take Javier to sharpen $40$ pencils?</li>
+        <li>The troop hiked $12$ miles in $4$ hours. The troop's average rate was how many miles per hour?</li>
+        <li>Alexis was paid $\$48$ for $6$ hours of work. How much money was Alexis paid for each hour of work?</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p><strong>Part a:</strong> Let $t$ represent the number of minutes it takes to sharpen $40$ pencils at $5$ pencils per minute.</p>
+      $$5t = 40 \implies t = \frac{40}{5} = 8\text{ minutes}$$
+      <p><strong>Part b:</strong> Let $r$ represent the troop's average rate in miles per hour over $4$ hours.</p>
+      $$4r = 12 \implies r = \frac{12}{4} = 3\text{ miles per hour}$$
+      <p><strong>Part c:</strong> Let $p$ represent the amount of money Alexis was paid per hour for $6$ hours.</p>
+      $$6p = 48 \implies p = \frac{48}{6} = \$8\text{ per hour}$$
+      <div class="final-answer">
+        Answers:<br>
+        a. $5t = 40 \;\rightarrow\; t = 8\text{ minutes}$<br>
+        b. $4r = 12 \;\rightarrow\; r = 3\text{ miles per hour}$<br>
+        c. $6p = 48 \;\rightarrow\; p = \$8\text{ per hour}$
+      </div>
+    </div>
+  </div>
+
+  <div class="section-banner">Written Practice — Distributed and Integrated (Pages 384–386)</div>
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*1</span><span class="q-tag">Formulate</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      There were two hundred fourteen parrots, seven hundred fifty-two crows, and two thousand, forty-two blue jays. How many birds were there in all? (Write and solve an equation.)
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Convert each number from word form to standard digits:</p>
+      <ul>
+        <li>Parrots: $214$</li>
+        <li>Crows: $752$</li>
+        <li>Blue jays: $2,042$</li>
+      </ul>
+      <p>Let $B$ represent the total number of birds. Write an addition equation and align place values vertically:</p>
+      $$B = 214 + 752 + 2042$$
+      $$\begin{array}{r}
+      2042 \\
+      214 \\
+      +\quad 752 \\
+      \hline
+      3008
+      \end{array}$$
+      <div class="final-answer">Answer: Equation: $214 + 752 + 2042 = B$; Total: $B = 3,008\text{ birds}$.</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*2</span><span class="q-tag">Formulate</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      K'Shella used one bag of soil to pot $8$ plants. How many bags of soil would she need to pot $2$ dozen plants? (Write and solve an equation.)
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>First, convert $2$ dozen plants into an exact count ($1\text{ dozen} = 12$):</p>
+      $$2 \times 12 = 24\text{ plants}$$
+      <p>Let $b$ be the number of bags of soil needed. Since each bag pots $8$ plants:</p>
+      $$8b = 24 \implies b = \frac{24}{8} = 3$$
+      <div class="final-answer">Answer: Equation: $8b = 24$; Solution: $b = 3\text{ bags of soil}$.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*3</span><span class="q-tag">Rate &amp; Table</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Yachi could paint $12$ signs in $1$ hour. At that rate, how many signs could he paint in $3$ hours? Make a table to solve this problem.
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Construct a rate table multiplying the number of hours by $12$ signs per hour:</p>
+      <table class="math-table">
+        <thead>
+          <tr><th>Hours</th><th>$1$</th><th>$2$</th><th>$3$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Signs</strong></td><td>$12$</td><td>$24$</td><td>$36$</td></tr>
+        </tbody>
+      </table>
+      <p>For $3$ hours: $3 \times 12 = 36\text{ signs}$.</p>
+      <div class="final-answer">Answer: $36\text{ signs}$</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">4</span><span class="q-tag">Percents &amp; Time</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Fifty percent of an hour is how many minutes?
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>One full hour equals $60\text{ minutes}$, and $50\%$ is equivalent to $\frac{1}{2}$:</p>
+      $$50\% \times 60\text{ minutes} = \frac{1}{2} \times 60 = 30\text{ minutes}$$
+      <div class="final-answer">Answer: $30\text{ minutes}$</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*5</span><span class="q-tag">Estimate</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Mount St. Helens is a volcano in Washington State. After erupting in May 1980, the peak of the volcano was $8363$ feet above sea level. During the eruption, the volcano lost $1314$ feet of its height. What is a reasonable estimate of the height of the volcano before its eruption? Explain your thinking.
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>To find the original height before the eruption, add the remaining height and the height lost. Round both numbers to the nearest hundred (or nearest thousand) to estimate:</p>
+      <ul>
+        <li><strong>Nearest hundred:</strong> $8363 \approx 8400$ and $1314 \approx 1300$, so $8400 + 1300 = 9700\text{ feet}$.</li>
+        <li><strong>Nearest thousand:</strong> $8363 \approx 8000$ and $1314 \approx 1000$, so $8000 + 1000 = 9000\text{ feet}$.</li>
+      </ul>
+      <p><em>Explanation:</em> Adding the height lost during the eruption to the remaining height gives the original height. Rounding to the nearest hundred gives a very close estimate of $9,700\text{ feet}$ (exact height was $9,677\text{ feet}$).</p>
+      <div class="final-answer">Answer: About $9,700\text{ feet}$ (rounding to the nearest hundred: $8,400 + 1,300 = 9,700$).</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*6</span><span class="q-tag">Multiple Choice</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Which of these numbers is <em>not</em> a multiple of $2$?
+      <div class="mc-grid">
+        <div><strong>A</strong> $23$</div>
+        <div><strong>B</strong> $24$</div>
+        <div><strong>C</strong> $32$</div>
+        <div><strong>D</strong> $46$</div>
+      </div>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Multiples of $2$ are even numbers ending in $0, 2, 4, 6,$ or $8$.</p>
+      <ul>
+        <li>$24$, $32$, and $46$ are all even numbers (multiples of $2$).</li>
+        <li>$23$ ends in $3$, so it is an odd number and <strong>not</strong> a multiple of $2$.</li>
+      </ul>
+      <div class="final-answer">Answer: A ($23$)</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">7</span><span class="q-tag">Telling Time</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Write the time "a quarter to seven in the morning" in digital form.
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>A quarter of an hour is $\frac{1}{4} \times 60 = 15\text{ minutes}$. "A quarter to seven" means $15\text{ minutes}$ before $7:00$, which is $60 - 15 = 45\text{ minutes}$ past $6:00$. Because it is in the morning, we use $\text{a.m.}$</p>
+      <div class="final-answer">Answer: $\text{6:45 a.m.}$</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">8</span><span class="q-tag">Algebra</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Solve for $n$: $3n = 3 \times 5$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Notice that both sides have a factor of $3$ multiplied by another number ($3 \times n = 3 \times 5$), or simplify the right-hand side first:</p>
+      $$3n = 15 \implies n = \frac{15}{3} = 5$$
+      <div class="final-answer">Answer: $n = 5$</div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*9</span><span class="q-tag">Number Operations</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      The product of $6$ and $7$ is how much greater than the sum of $6$ and $7$?
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>First find the product and the sum separately:</p>
+      <ul>
+        <li><strong>Product:</strong> $6 \times 7 = 42$</li>
+        <li><strong>Sum:</strong> $6 + 7 = 13$</li>
+      </ul>
+      <p>Subtract the sum from the product to find how much greater it is:</p>
+      $$42 - 13 = 29$$
+      <div class="final-answer">Answer: $29$</div>
+    </div>
+  </div>
+
+  <!-- Q10 with SVG Vector Ruler -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">10</span><span class="q-tag">Measurement</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      What is the length of segment $BC$?
+      <div class="diagram-box">
+        <svg width="420" height="86" viewBox="0 0 420 86" xmlns="http://www.w3.org/2000/svg" aria-label="Centimeter ruler showing points A at 0 cm, B at 5 cm, and C at 8 cm">
+          <!-- Points A, B, C above ruler -->
+          <text x="35" y="16" font-family="serif" font-style="italic" font-size="14" text-anchor="middle" fill="#0f172a">A</text>
+          <circle cx="35" cy="25" r="3.5" fill="#0f172a"/>
+
+          <text x="235" y="16" font-family="serif" font-style="italic" font-size="14" text-anchor="middle" fill="#0f172a">B</text>
+          <circle cx="235" cy="25" r="3.5" fill="#0f172a"/>
+
+          <text x="355" y="16" font-family="serif" font-style="italic" font-size="14" text-anchor="middle" fill="#0f172a">C</text>
+          <circle cx="355" cy="25" r="3.5" fill="#0f172a"/>
+
+          <!-- Ruler body using polyline / rect -->
+          <polyline points="35,34 385,34 385,74 35,74 35,34" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- cm label -->
+          <text x="53" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">cm</text>
+
+          <!-- Tick marks 1 to 8 (40px per cm starting at x=35) -->
+          <line x1="75" y1="34" x2="75" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="75" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">1</text>
+
+          <line x1="115" y1="34" x2="115" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="115" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">2</text>
+
+          <line x1="155" y1="34" x2="155" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="155" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">3</text>
+
+          <line x1="195" y1="34" x2="195" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="195" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">4</text>
+
+          <line x1="235" y1="34" x2="235" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="235" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">5</text>
+
+          <line x1="275" y1="34" x2="275" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="275" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">6</text>
+
+          <line x1="315" y1="34" x2="315" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="315" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">7</text>
+
+          <line x1="355" y1="34" x2="355" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="355" y="67" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e293b">8</text>
+        </svg>
+      </div>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Read the positions of points $B$ and $C$ on the centimeter scale:</p>
+      <ul>
+        <li>Point $B$ is aligned at $5\text{ cm}$.</li>
+        <li>Point $C$ is aligned at $8\text{ cm}$.</li>
+      </ul>
+      <p>Subtract the starting coordinate from the ending coordinate:</p>
+      $$8\text{ cm} - 5\text{ cm} = 3\text{ cm}$$
+      <div class="final-answer">Answer: $3\text{ cm}$</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">11</span><span class="q-tag">Order of Operations</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Compare: $(32 \div 8) \div 2 \;\bigcirc\; 32 \div (8 \div 2)$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Evaluate inside parentheses first on each side:</p>
+      <ul>
+        <li><strong>Left side:</strong> $(32 \div 8) \div 2 = 4 \div 2 = 2$</li>
+        <li><strong>Right side:</strong> $32 \div (8 \div 2) = 32 \div 4 = 8$</li>
+      </ul>
+      <p>Since $2 &lt; 8$, the left expression is less than the right expression.</p>
+      <div class="final-answer">Answer: $(32 \div 8) \div 2 &lt; 32 \div (8 \div 2)$ &nbsp;($2 &lt; 8$)</div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">12</span><span class="q-tag">Money Addition</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $\$6.49 + \$12 + \$7.59 + 8\text{¢}$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Write every amount in dollar form with two decimal places ($\$12 = \$12.00$ and $8\text{¢} = \$0.08$) and align the decimal points:</p>
+      $$\begin{array}{r}
+      \$6.49 \\
+      \$12.00 \\
+      \$7.59 \\
+      +\quad \$0.08 \\
+      \hline
+      \$26.16
+      \end{array}$$
+      <div class="final-answer">Answer: $\$26.16$</div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">13</span><span class="q-tag">Decimal Addition</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $6.5 + 4.75 + 11.3$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Align decimal points and annex zeros as placeholders ($6.50$ and $11.30$):</p>
+      $$\begin{array}{r}
+      6.50 \\
+      4.75 \\
+      +\quad 11.30 \\
+      \hline
+      22.55
+      \end{array}$$
+      <div class="final-answer">Answer: $22.55$</div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">14</span><span class="q-tag">Decimal Subtraction</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $12.56 - 4.3$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Align decimal points and write $4.3$ as $4.30$:</p>
+      $$\begin{array}{r}
+      12.56 \\
+      -\quad 4.30 \\
+      \hline
+      8.26
+      \end{array}$$
+      <div class="final-answer">Answer: $8.26$</div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*15</span><span class="q-tag">Multiplication</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $350 \times 5$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      $$\begin{array}{r}
+      350 \\
+      \times \quad 5 \\
+      \hline
+      1750
+      \end{array}$$
+      <ul>
+        <li>$5 \times 0 = 0$</li>
+        <li>$5 \times 5 = 25$ (write $5$, carry $2$)</li>
+        <li>$5 \times 3 + 2 = 17$</li>
+      </ul>
+      <div class="final-answer">Answer: $1,750$</div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*16</span><span class="q-tag">Multiplication</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $204 \times 7$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      $$\begin{array}{r}
+      204 \\
+      \times \quad 7 \\
+      \hline
+      1428
+      \end{array}$$
+      <ul>
+        <li>$7 \times 4 = 28$ (write $8$, carry $2$)</li>
+        <li>$7 \times 0 + 2 = 2$</li>
+        <li>$7 \times 2 = 14$</li>
+      </ul>
+      <div class="final-answer">Answer: $1,428$</div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*17</span><span class="q-tag">Multiplication</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $463 \times 6$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      $$\begin{array}{r}
+      463 \\
+      \times \quad 6 \\
+      \hline
+      2778
+      \end{array}$$
+      <ul>
+        <li>$6 \times 3 = 18$ (write $8$, carry $1$)</li>
+        <li>$6 \times 6 + 1 = 37$ (write $7$, carry $3$)</li>
+        <li>$6 \times 4 + 3 = 27$</li>
+      </ul>
+      <div class="final-answer">Answer: $2,778$</div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">18</span><span class="q-tag">Division with Remainder</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $37 \div 4$ &nbsp;($4\overline{)37}$)
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Find the largest multiple of $4$ that does not exceed $37$:</p>
+      $$4 \times 9 = 36$$
+      <p>Subtract to find the remainder: $37 - 36 = 1$.</p>
+      <div class="final-answer">Answer: $9\text{ R }1$</div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">19</span><span class="q-tag">Division with Remainder</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $39 \div 6$ &nbsp;($6\overline{)39}$)
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Find the largest multiple of $6$ that does not exceed $39$:</p>
+      $$6 \times 6 = 36$$
+      <p>Subtract to find the remainder: $39 - 36 = 3$.</p>
+      <div class="final-answer">Answer: $6\text{ R }3$</div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">20</span><span class="q-tag">Division with Remainder</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      $28 \div 3$ &nbsp;($3\overline{)28}$)
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Find the largest multiple of $3$ that does not exceed $28$:</p>
+      $$3 \times 9 = 27$$
+      <p>Subtract to find the remainder: $28 - 27 = 1$.</p>
+      <div class="final-answer">Answer: $9\text{ R }1$</div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">21</span><span class="q-tag">Fractions &amp; Percents</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      <ol type="a" class="sub-list">
+        <li>A nickel is what fraction of a dollar?</li>
+        <li>A nickel is what percent of a dollar?</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>A nickel is worth $5\text{¢}$ and a dollar is worth $100\text{¢}$.</p>
+      <p><strong>Part a:</strong> Write the ratio of $5\text{¢}$ to $100\text{¢}$ and simplify:</p>
+      $$\frac{5}{100} = \frac{1}{20}$$
+      <p><strong>Part b:</strong> Since "percent" means "out of $100$," $\frac{5}{100}$ is $5\%$.</p>
+      <div class="final-answer">
+        Answers:<br>
+        a. $\dfrac{1}{20}$ (or $\dfrac{5}{100}$)<br>
+        b. $5\%$
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*22</span><span class="q-tag">Factors &amp; Squares</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Perfect squares have an odd number of factors. The numbers $9$ and $25$ are perfect squares. The three factors of $9$ are $1$, $3$, and $9$. What are the three factors of $25$?
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Find all whole-number factor pairs that multiply to give $25$:</p>
+      $$1 \times 25 = 25 \quad\text{and}\quad 5 \times 5 = 25$$
+      <p>Listing the distinct factors in ascending order gives $1, 5,$ and $25$.</p>
+      <div class="final-answer">Answer: $1, 5,$ and $25$</div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">23</span><span class="q-tag">Compare</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Compare: $5\% \;\bigcirc\; \dfrac{1}{2}$
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Convert $\frac{1}{2}$ to a percent so both quantities are in the same form:</p>
+      $$\frac{1}{2} = \frac{50}{100} = 50\%$$
+      <p>Compare $5\%$ and $50\%$: since $5\% &lt; 50\%$, we have $5\% &lt; \frac{1}{2}$.</p>
+      <div class="final-answer">Answer: $5\% &lt; \dfrac{1}{2}$</div>
+    </div>
+  </div>
+
+  <!-- Q24 with SVG Vector Parallelogram -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*24</span><span class="q-tag">Classify</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      Refer to figure $ABCD$ to answer parts <strong>a</strong> and <strong>b</strong>.
+      <div class="diagram-box">
+        <svg width="240" height="125" viewBox="0 0 240 125" xmlns="http://www.w3.org/2000/svg" aria-label="Parallelogram ABCD with obtuse angles A and C, and acute angles B and D">
+          <!-- Parallelogram using polyline -->
+          <polyline points="75,28 195,28 155,95 35,95 75,28" fill="#eff6ff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+          <text x="68" y="20" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">A</text>
+          <text x="200" y="20" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">B</text>
+          <text x="158" y="114" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">C</text>
+          <text x="20" y="114" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">D</text>
+        </svg>
+      </div>
+      <ol type="a" class="sub-list">
+        <li>What type of angle are angles $A$ and $C$?</li>
+        <li>What type of angle are angles $B$ and $D$?</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <ul>
+        <li><strong>Part a:</strong> Angles $A$ and $C$ are wider than a $90^\circ$ right angle (between $90^\circ$ and $180^\circ$), so they are <strong>obtuse</strong> angles.</li>
+        <li><strong>Part b:</strong> Angles $B$ and $D$ are narrower than a $90^\circ$ right angle (between $0^\circ$ and $90^\circ$), so they are <strong>acute</strong> angles.</li>
+      </ul>
+      <div class="final-answer">
+        Answers:<br>
+        a. Obtuse angles<br>
+        b. Acute angles
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 with SVG Vector Grid -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*25</span><span class="q-tag">Analyze</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      The rectangular room is $5$ yards long and $4$ yards wide.
+      <div class="diagram-box">
+        <svg width="240" height="165" viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg" aria-label="5 yard by 4 yard rectangular grid">
+          <!-- Outer rectangle using polyline (5 cols x 30px = 150px, 4 rows x 28px = 112px) -->
+          <polyline points="30,30 180,30 180,142 30,142 30,30" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          <!-- Vertical grid lines -->
+          <line x1="60" y1="30" x2="60" y2="142" stroke="#475569" stroke-width="1.2"/>
+          <line x1="90" y1="30" x2="90" y2="142" stroke="#475569" stroke-width="1.2"/>
+          <line x1="120" y1="30" x2="120" y2="142" stroke="#475569" stroke-width="1.2"/>
+          <line x1="150" y1="30" x2="150" y2="142" stroke="#475569" stroke-width="1.2"/>
+          <!-- Horizontal grid lines -->
+          <line x1="30" y1="58" x2="180" y2="58" stroke="#475569" stroke-width="1.2"/>
+          <line x1="30" y1="86" x2="180" y2="86" stroke="#475569" stroke-width="1.2"/>
+          <line x1="30" y1="114" x2="180" y2="114" stroke="#475569" stroke-width="1.2"/>
+          <!-- Labels -->
+          <text x="105" y="21" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#0f172a">5 yd</text>
+          <text x="206" y="91" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#0f172a">4 yd</text>
+        </svg>
+      </div>
+      <ol type="a" class="sub-list">
+        <li>How many yards of molding are needed to go around the room?</li>
+        <li>How many square yards of carpet are needed to cover the floor?</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p><strong>Part a (Perimeter):</strong> Molding goes around the outside edge of the room, which is the perimeter:</p>
+      $$P = 2 \times (5\text{ yd} + 4\text{ yd}) = 2 \times 9\text{ yd} = 18\text{ yards}$$
+      <p><strong>Part b (Area):</strong> Carpet covers the floor surface, which is the area (or count the $5 \times 4$ grid squares):</p>
+      $$A = 5\text{ yd} \times 4\text{ yd} = 20\text{ square yards}$$
+      <div class="final-answer">
+        Answers:<br>
+        a. $18\text{ yards}$<br>
+        b. $20\text{ square yards}$
+      </div>
+    </div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*26</span><span class="q-tag">Multiple Choice</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      If $n + 10 = 25$, then which of these equations is <em>not</em> true?
+      <div class="mc-grid">
+        <div><strong>A</strong> $n + 11 = 26$</div>
+        <div><strong>B</strong> $n + 12 = 27$</div>
+        <div><strong>C</strong> $n - 5 = 20$</div>
+        <div><strong>D</strong> $n + 9 = 24$</div>
+      </div>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>First solve $n + 10 = 25$:</p>
+      $$n = 25 - 10 = 15$$
+      <p>Substitute $n = 15$ into each choice:</p>
+      <ul>
+        <li><strong>A:</strong> $15 + 11 = 26$ (True)</li>
+        <li><strong>B:</strong> $15 + 12 = 27$ (True)</li>
+        <li><strong>C:</strong> $15 - 5 = 10 \neq 20$ (<strong>False</strong>)</li>
+        <li><strong>D:</strong> $15 + 9 = 24$ (True)</li>
+      </ul>
+      <div class="final-answer">Answer: C ($n - 5 = 20$)</div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">27</span><span class="q-tag">Properties of Operations</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      <ol type="a" class="sub-list">
+        <li>Compare: $8 \div (4 \div 2) \;\bigcirc\; (8 \div 4) \div 2$</li>
+        <li>Look at your answer to part <strong>a</strong>. Does the Associative Property apply to division?</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p><strong>Part a:</strong> Evaluate each side following parentheses first:</p>
+      <ul>
+        <li><strong>Left side:</strong> $8 \div (4 \div 2) = 8 \div 2 = 4$</li>
+        <li><strong>Right side:</strong> $(8 \div 4) \div 2 = 2 \div 2 = 1$</li>
+      </ul>
+      <p>Since $4 &gt; 1$, the left side is greater.</p>
+      <p><strong>Part b:</strong> Because changing the grouping of the numbers changes the quotient ($4 \neq 1$), the Associative Property does <strong>not</strong> apply to division.</p>
+      <div class="final-answer">
+        Answers:<br>
+        a. $8 \div (4 \div 2) &gt; (8 \div 4) \div 2$ &nbsp;($4 &gt; 1$)<br>
+        b. No, the Associative Property does not apply to division.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">28</span><span class="q-tag">Fractions, Percents &amp; Decimals</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      <ol type="a" class="sub-list">
+        <li>Nineteen pennies are what fraction of a dollar?</li>
+        <li>Nineteen pennies are what percent of a dollar?</li>
+        <li>Write the value of nineteen pennies as a decimal part of a dollar.</li>
+      </ol>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>One dollar equals $100$ pennies ($100\text{¢}$), so $19$ pennies is $19$ out of $100$:</p>
+      <ul>
+        <li><strong>Part a (Fraction):</strong> $\dfrac{19}{100}$</li>
+        <li><strong>Part b (Percent):</strong> $19\%$</li>
+        <li><strong>Part c (Decimal):</strong> $0.19$ (or $\$0.19$)</li>
+      </ul>
+      <div class="final-answer">
+        Answers:<br>
+        a. $\dfrac{19}{100}$ &emsp; b. $19\%$ &emsp; c. $0.19$ (or $\$0.19$)
+      </div>
+    </div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*29</span><span class="q-tag">Estimate</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      At the restaurant Jackson ordered a meal for $\$7.95$, a glass of milk for $\$1.75$, and a dessert for $\$3.95$. Estimate Jackson's restaurant bill.
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p>Round each price to the nearest dollar:</p>
+      <ul>
+        <li>Meal: $\$7.95 \approx \$8.00$</li>
+        <li>Glass of milk: $\$1.75 \approx \$2.00$</li>
+        <li>Dessert: $\$3.95 \approx \$4.00$</li>
+      </ul>
+      <p>Add the rounded amounts:</p>
+      $$\$8 + \$2 + \$4 = \$14$$
+      <div class="final-answer">Answer: About $\$14$ (or $\$14.00$)</div>
+    </div>
+  </div>
+
+  <!-- Q30 with SVG Vector Rectangular Prism -->
+  <div class="question-card">
+    <div class="question-header">
+      <div><span class="q-badge">*30</span><span class="q-tag">Conclude</span></div>
+      <button class="btn" onclick="toggleSolution(this)">Review Answer &amp; Solution</button>
+    </div>
+    <div class="question-text">
+      <ol type="a" class="sub-list">
+        <li>Name a segment that is parallel to $\overline{EF}$.</li>
+        <li>Name a segment that is perpendicular to $\overline{BF}$.</li>
+      </ol>
+      <div class="diagram-box">
+        <svg width="340" height="210" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" aria-label="Rectangular prism ABCDEFGH">
+          <!-- Back/Top/Side faces -->
+          <polygon points="85,30 300,52 255,75 40,52" fill="#dbeafe" opacity="0.65"/>
+          <polygon points="40,52 255,75 255,175 40,148" fill="#bfdbfe" opacity="0.55"/>
+          <polygon points="255,75 300,52 300,150 255,175" fill="#93c5fd" opacity="0.6"/>
+
+          <!-- Hidden edges (dashed polylines) -->
+          <polyline points="85,30 85,126 40,148" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <polyline points="85,126 300,150" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <!-- Visible edges (solid polylines) -->
+          <polyline points="40,52 85,30 300,52 255,75 40,52 40,148 255,175 300,150 300,52" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="255" y1="75" x2="255" y2="175" stroke="#1e293b" stroke-width="1.8"/>
+
+          <!-- Vertex Labels -->
+          <text x="82" y="22" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">A</text>
+          <text x="22" y="54" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">B</text>
+          <text x="92" y="121" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">C</text>
+          <text x="22" y="162" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">D</text>
+          <text x="306" y="54" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">E</text>
+          <text x="242" y="67" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">F</text>
+          <text x="306" y="158" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">G</text>
+          <text x="252" y="194" font-family="serif" font-style="italic" font-size="15" font-weight="bold" fill="#0f172a">H</text>
+        </svg>
+      </div>
+    </div>
+    <div class="solution-panel">
+      <div class="step-title">Step-by-Step Solution</div>
+      <p><strong>Part a:</strong> Parallel segments lie in the same plane and never intersect. Looking at the rectangular prism, the segments running in the exact same front-to-back direction as $\overline{EF}$ are:</p>
+      $$\overline{AB}, \quad \overline{DC}, \quad \text{and} \quad \overline{HG}$$
+      <p><strong>Part b:</strong> Perpendicular segments meet at a $90^\circ$ right angle at endpoint $B$ or endpoint $F$. The edges meeting $\overline{BF}$ at right angles are:</p>
+      $$\overline{AB}, \quad \overline{BD}, \quad \overline{EF}, \quad \text{and} \quad \overline{FH}$$
+      <div class="final-answer">
+        Answers:<br>
+        a. $\overline{AB}$ (or $\overline{DC}$, or $\overline{HG}$)<br>
+        b. $\overline{AB}$ (or $\overline{BD}$, $\overline{EF}$, or $\overline{FH}$)
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleSolution(button) {
+    const card = button.closest('.question-card');
+    const panel = card.querySelector('.solution-panel');
+    const isVisible = panel.classList.toggle('visible');
+    button.textContent = isVisible ? 'Hide Answer & Solution' : 'Review Answer & Solution';
+  }
+
+  function toggleAll(show) {
+    const panels = document.querySelectorAll('.solution-panel');
+    const buttons = document.querySelectorAll('.question-card .btn');
+    panels.forEach(panel => {
+      if (show) {
+        panel.classList.add('visible');
+      } else {
+        panel.classList.remove('visible');
+      }
+    });
+    buttons.forEach(btn => {
+      btn.textContent = show ? 'Hide Answer & Solution' : 'Review Answer & Solution';
+    });
+  }
+</script>
+</body>
+</html>
