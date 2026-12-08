@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-8 Miriam's Reading Practice</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    background: linear-gradient(160deg, #e0f2fe 0%, #fef9c3 100%) no-repeat;
+    background-color: #fef9c3;
+    color: #1e293b;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { text-align: center; margin-bottom: 18px; }
+  h1 { color: #0c4a6e; margin: 6px 0 6px; font-size: 2rem; }
+  .subtitle { color: #64748b; margin: 0; font-size: 1.02rem; line-height: 1.5; }
+  .card {
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.12);
+    padding: 20px; margin-bottom: 18px;
+  }
+  .set-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+  .set-tab {
+    flex: 1 1 200px; border: 2px solid #e2e8f0; background: #fff; border-radius: 16px;
+    padding: 12px 14px; cursor: pointer; font: inherit; text-align: left; color: #1e293b;
+    transition: border-color .15s, transform .15s;
+  }
+  .set-tab:hover { transform: translateY(-1px); }
+  .set-tab.active { border-color: #0284c7; background: #f0f9ff; }
+  .set-tab .tname { font-weight: bold; color: #0c4a6e; display: block; }
+  .set-tab .tskill { font-size: .85rem; color: #64748b; }
+  .set-tab .ttrophy { font-size: .85rem; color: #f59e0b; display: block; margin-top: 2px; }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .dot {
+    width: 26px; height: 26px; border-radius: 50%; border: none; background: #e2e8f0;
+    font: inherit; font-size: .75rem; color: #334155; cursor: pointer; transition: transform .15s;
+  }
+  .dot.correct { background: #bbf7d0; }
+  .dot.incorrect { background: #fecaca; }
+  .dot.current { background: #0284c7; color: #fff; transform: scale(1.18); }
+  .qmeta { display: flex; justify-content: space-between; color: #64748b; font-size: .9rem; margin-bottom: 8px; }
+  .ptitle { color: #0c4a6e; margin: 0 0 8px; font-size: 1.15rem; }
+  .passage {
+    background: #f8fafc; border-left: 6px solid #0284c7; border-radius: 10px;
+    padding: 12px 14px; line-height: 1.65; font-size: 1.05rem; margin-bottom: 14px;
+  }
+  .question { font-weight: bold; margin: 0 0 12px; font-size: 1.05rem; line-height: 1.5; }
+  .options { display: grid; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
+    font: inherit; font-size: 1rem; color: #1e293b; cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .option:hover:not(:disabled) { border-color: #93c5fd; }
+  .option.selected { border-color: #0284c7; background: #e0f2fe; }
+  .option.correct { border-color: #16a34a; background: #f0fdf4; }
+  .option.wrong { border-color: #dc2626; background: #fef2f2; }
+  .option:disabled { cursor: default; }
+  .letter {
+    flex: 0 0 30px; height: 30px; border-radius: 50%; background: #fff; border: 2px solid #cbd5e1;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0c4a6e;
+  }
+  .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; line-height: 1.55; display: none; }
+  .feedback.show { display: block; }
+  .feedback.good { background: #f0fdf4; border: 2px solid #16a34a; }
+  .feedback.bad { background: #fef2f2; border: 2px solid #dc2626; }
+  .nav { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 999px; padding: 11px 20px; font: inherit; font-weight: bold;
+    cursor: pointer; font-size: 1rem; transition: filter .15s;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.05); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-prev { background: #e2e8f0; color: #334155; }
+  .btn-check { background: #f59e0b; color: #fff; }
+  .btn-next { background: #0284c7; color: #fff; }
+  .btn-finish { background: #16a34a; color: #fff; }
+  .results { text-align: center; }
+  .results h2 { color: #0c4a6e; margin-top: 0; }
+  .stars { font-size: 2.4rem; letter-spacing: 4px; }
+  .score-big { font-size: 2.2rem; font-weight: bold; color: #0284c7; margin: 6px 0; }
+  .msg { font-size: 1.2rem; margin: 6px 0 12px; }
+  .trophy { font-size: 1.15rem; color: #b45309; background: #fef3c7; border-radius: 12px; padding: 10px; margin: 10px 0; }
+  .review { text-align: left; margin-top: 18px; }
+  .review-item { border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; line-height: 1.5; }
+  .review-item.ok { border-color: #16a34a; background: #f0fdf4; }
+  .review-item.no { border-color: #dc2626; background: #fef2f2; }
+  .review-item details { margin-top: 6px; }
+  .review-item summary { cursor: pointer; color: #0284c7; }
+  .parent {
+    display: none; border: 3px solid #7c3aed; border-radius: 18px; background: #fff;
+    padding: 18px; margin-top: 18px;
+  }
+  .parent.show { display: block; }
+  .parent h2 { color: #7c3aed; margin-top: 0; }
+  .parent table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .parent th, .parent td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; vertical-align: top; }
+  .parent .sum { margin-bottom: 10px; line-height: 1.6; }
+  .btn-clear { background: #fee2e2; color: #b91c1c; margin-top: 12px; }
+  .logwrap { max-height: 320px; overflow: auto; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  @media (max-width: 520px) {
+    h1 { font-size: 1.55rem; }
+    .card { padding: 15px; }
+    .btn { padding: 10px 14px; font-size: .95rem; flex: 1 1 auto; }
+    .dot { width: 24px; height: 24px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <h1>📚 Miriam's Reading Practice</h1>
+    <p class="subtitle">12-8 · Grade 4 — Read each passage, then answer the question. Take your time! 🌟</p>
+  </header>
+
+  <div class="set-tabs" id="setTabs"></div>
+
+  <div id="quizArea">
+    <div class="dots" id="dots"></div>
+    <div class="card" id="qcard">
+      <div class="qmeta"><span id="qnum"></span><span id="qset"></span></div>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <div class="passage" id="passage"></div>
+      <p class="question" id="question"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn btn-prev" id="prevBtn">⬅ Previous</button>
+        <button class="btn btn-check" id="checkBtn">✅ Check Answer</button>
+        <button class="btn btn-next" id="nextBtn">Next ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card results" id="results" style="display:none"></div>
+
+  <div class="parent" id="parentPanel">
+    <h2>👨‍👩‍👧 Parent / Teacher Check</h2>
+    <div class="sum" id="parentSummary"></div>
+    <details open>
+      <summary>📋 View full activity log</summary>
+      <div class="logwrap">
+        <table>
+          <thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <button class="btn btn-clear" id="clearBtn">🗑️ Clear activity data</button>
+  </div>
+</div>
+
+<script>
+const DATE_LABEL = "12-8";
+const STORAGE_KEY = "reading_12_8_miri_audit_v1";
+
+const SETS = [
+  {
+    id: "A", emoji: "🔍", name: "Word Detectives", skill: "Vocabulary in context",
+    trophy: "🏆 Vocabulary Star Reader",
+    questions: [
+      { title: "The Kite Festival",
+        passage: "At the kite festival, Lena held her string tightly. Sudden gusts of wind tugged the kite up and down, so she had to keep pulling it back toward her.",
+        q: "What does the word \"gusts\" mean in this passage?",
+        choices: ["Quick, strong bursts of wind", "Soft, warm rain showers", "Long ropes for kites", "Bright colors in the sky"],
+        explain: "The kite was tugged \"up and down\" suddenly, so gusts are quick, strong bursts of wind." },
+      { title: "The Bike Chain",
+        passage: "Marco's bike chain kept slipping off when he pedaled. His dad said the chain was too loose, so they tightened the back wheel until the chain stayed in place.",
+        q: "Which word means the OPPOSITE of \"loose\" in this passage?",
+        choices: ["Tight", "Slippery", "Broken", "Shiny"],
+        explain: "They fixed the loose chain by making it tighter, so the opposite of loose is tight." },
+      { title: "Planting Day",
+        passage: "In the spring, our class planted a seedling behind the school. It was only as tall as a pencil, but the teacher said it would someday grow into a tall maple tree.",
+        q: "What is a \"seedling\"?",
+        choices: ["A very young plant", "A bag of soil", "A fully grown tree", "A garden tool"],
+        explain: "It was only pencil-tall and will grow into a tree later, so a seedling is a very young plant." },
+      { title: "Under the Blanket",
+        passage: "Late at night, Priya heard a faint sound coming from the kitchen. She had to hold her breath and listen carefully to tell it was just the refrigerator humming.",
+        q: "What does \"faint\" mean in this passage?",
+        choices: ["Hard to hear; not loud", "Very scary", "Loud and sudden", "Happening every day"],
+        explain: "Priya had to listen carefully to hear it, which tells us the sound was quiet, or faint." },
+      { title: "The School Bus",
+        passage: "When the main road was closed for repairs, the bus driver took a different route to school. It went past the farm and over the little bridge instead.",
+        q: "What is a \"route\"?",
+        choices: ["The path or way you travel to get somewhere", "A kind of school bus", "A repair on a road", "The time you arrive"],
+        explain: "The driver went a different way, past the farm and over the bridge, so a route is the path you take." },
+      { title: "Grandma's Teacup",
+        passage: "Grandma's teacup was very thin and very old. \"Hold it with two hands,\" she said. \"It is fragile, and it could crack if it bumps the table.\"",
+        q: "What does \"fragile\" mean?",
+        choices: ["Easily broken", "Very heavy", "Filled with tea", "Brand new"],
+        explain: "The cup could crack from just a bump, so fragile means easily broken." },
+      { title: "The Fun Run",
+        passage: "During the fun run, Coach told everyone to start at a slow pace. \"Save your energy,\" she said. \"You can speed up near the finish line.\"",
+        q: "What does \"pace\" mean in this passage?",
+        choices: ["How fast someone moves", "A kind of running shoe", "The finish line", "A short break"],
+        explain: "Coach says start slow and speed up later. Pace is about how fast you move." },
+      { title: "Sunscreen at the Pool",
+        passage: "Before swimming, Dad put sunscreen on Noah's shoulders. \"This will protect your skin from the hot sun,\" he said, \"so you don't get a sunburn.\"",
+        q: "What does \"protect\" mean?",
+        choices: ["Keep safe from harm", "Make something warmer", "Wash away", "Paint a color on"],
+        explain: "The sunscreen stops a sunburn, so to protect means to keep something safe from harm." },
+      { title: "Filling the Fish Tank",
+        passage: "Ava poured water into the fish tank in a steady stream. She didn't stop or splash; the water kept flowing at the same even speed until the tank was full.",
+        q: "What does \"steady\" mean in this passage?",
+        choices: ["Even and not changing", "Fast and wild", "Stopping and starting", "Cold and icy"],
+        explain: "The water flowed \"at the same even speed\" without stopping, so steady means even and not changing." },
+      { title: "The Spelling Check",
+        passage: "Jamal found three spelling mistakes in his story. He corrected each one with his eraser and pencil before he turned it in to Ms. Rivera.",
+        q: "What does \"corrected\" mean?",
+        choices: ["Fixed mistakes", "Made more mistakes", "Read out loud", "Threw away"],
+        explain: "He used his eraser to change the mistakes before turning it in, so corrected means fixed." }
+    ]
+  },
+  {
+    id: "B", emoji: "📚", name: "Main Idea Explorers", skill: "Main idea, details & purpose",
+    trophy: "🏆 Main Idea Master",
+    questions: [
+      { title: "The Class Compost Bin",
+        passage: "Room 12 started a compost bin. Every day, students add apple cores, banana peels, and leaves. After a few months, the scraps turn into dark, rich soil. The class uses that soil to help their garden grow.",
+        q: "What is the main idea of this passage?",
+        choices: ["Room 12 turns food scraps into soil for their garden.", "Banana peels are yellow.", "Room 12 eats apples every day.", "Gardens need lots of water."],
+        explain: "Every sentence tells how the class turns scraps into soil to help the garden. The other choices are small details or not in the passage." },
+      { title: "Library Book Swap",
+        passage: "Once a month, the town library holds a book swap. People bring books they have finished and trade them for new ones. Nobody has to pay. Families go home with stories they haven't read yet.",
+        q: "What is the main idea of this passage?",
+        choices: ["The library's book swap lets people trade books for free.", "Libraries are open every day.", "Families like to read at night.", "Books cost a lot of money."],
+        explain: "The passage is all about the monthly swap where people trade books without paying." },
+      { title: "The Squirrel in Fall",
+        passage: "In the fall, a gray squirrel races around the yard. It picks up acorns and buries them in many small holes. When winter comes and food is hard to find, it will dig them back up to eat.",
+        q: "What is the squirrel doing in the fall?",
+        choices: ["Storing acorns to eat in winter", "Building a nest out of leaves", "Looking for other squirrels", "Sleeping in a tree hole"],
+        explain: "The squirrel buries acorns now so it can dig them up when food is hard to find in winter." },
+      { title: "The New Crosswalk",
+        passage: "Many students walk to Oak Street School. Cars used to drive fast near the front gate. This year, the town painted a bright crosswalk and added a crossing guard so children can cross the street safely.",
+        q: "Why did the town add the crosswalk and crossing guard?",
+        choices: ["To help children cross the street safely", "To make the school look colorful", "To slow down the school buses only", "To give the crossing guard a job"],
+        explain: "The last sentence says it was done \"so children can cross the street safely.\"" },
+      { title: "Lunch Line Helpers",
+        passage: "Fourth graders take turns as lunch helpers. They wipe tables, hand out napkins, and remind younger students to throw away trash. Because of the helpers, the cafeteria stays clean and lunch runs smoothly.",
+        q: "What is the main idea of this passage?",
+        choices: ["Fourth-grade helpers keep the cafeteria clean and running well.", "Younger students make the most trash.", "Napkins are kept in the cafeteria.", "Lunch is the best part of the day."],
+        explain: "The passage explains the helpers' jobs and how they keep lunch clean and smooth." },
+      { title: "The Paper Tower Test",
+        passage: "Sofia wanted to build the tallest paper tower. Instead of using all her paper at once, she added one strip at a time. After each strip, she checked whether the tower still stood. That way she knew exactly which strip made it wobble.",
+        q: "Why did Sofia add only one strip at a time?",
+        choices: ["So she could tell exactly which strip made the tower wobble", "Because she only had one strip of paper", "So the tower would fall down faster", "Because her teacher said to go slowly"],
+        explain: "The last sentence explains the reason: adding one at a time showed exactly which strip caused the wobble." },
+      { title: "Lost Mitten Box",
+        passage: "Attention, students! Many mittens, hats, and scarves have been left on the playground. They are now in a box by the front office. Please check the box this week. Anything left on Friday will be given to charity.",
+        q: "What is the purpose of this announcement?",
+        choices: ["To tell students to look for their lost winter items", "To ask students to buy new mittens", "To explain how to knit a scarf", "To announce a playground party"],
+        explain: "The announcement tells students where the lost items are and asks them to check the box." },
+      { title: "The Music Cart",
+        passage: "Mr. Lee's music cart holds drums, shakers, and small bells. He rolls it from classroom to classroom. Classes that don't have their own music room can still play instruments together.",
+        q: "What does the music cart help classes do?",
+        choices: ["Play instruments even without a music room", "Carry books to the library", "Clean their classrooms", "Learn to build drums"],
+        explain: "The cart brings instruments to rooms so classes without a music room can still play." },
+      { title: "The Bird Feeder",
+        passage: "Eli made a bird feeder from a milk carton. He cut a small window in the side and filled the bottom with seeds. He tied a string to the top so he could hang it from a tree branch.",
+        q: "Which detail tells how Eli hung the feeder?",
+        choices: ["He tied a string to the top.", "He cut a small window in the side.", "He filled the bottom with seeds.", "He used a milk carton."],
+        explain: "Tying a string to the top is what let him hang the feeder from a branch." },
+      { title: "Park Tree Planting",
+        passage: "Last spring, volunteers planted twenty young trees in Willow Park. This summer, families noticed the park felt cooler. Kids could rest in the shade, and more birds came to sing in the branches.",
+        q: "What was one result of planting the trees?",
+        choices: ["The park felt cooler and had more shade.", "The park was closed for the summer.", "Families stopped visiting the park.", "The volunteers planted flowers instead."],
+        explain: "The passage says families noticed the park felt cooler and kids could rest in the shade." }
+    ]
+  },
+  {
+    id: "C", emoji: "🧪", name: "Science Readers", skill: "Cause, effect & conclusions",
+    trophy: "🏆 Science Reading Star",
+    questions: [
+      { title: "The Puddle Disappears",
+        passage: "After the rain, a puddle sat on the sunny playground. By the end of the afternoon, the puddle was gone, even though nobody had swept it away. The warm sun had heated the water all day.",
+        q: "What caused the puddle to disappear?",
+        choices: ["The sun's heat made the water evaporate.", "A student swept the water away.", "The puddle froze into ice.", "More rain fell on it."],
+        explain: "Nobody swept it, and the sun heated it all day. Heat makes water evaporate into the air." },
+      { title: "The Bent Straw",
+        passage: "Kai put a straw into a clear glass of water. When he looked from the side, the straw seemed to bend right where it entered the water. When he pulled it out, the straw was perfectly straight.",
+        q: "Why did the straw look bent?",
+        choices: ["Light bends when it passes from air into water.", "The water softened the straw.", "Kai bent the straw with his hand.", "The glass was cracked."],
+        explain: "The straw was straight when pulled out, so it only looked bent because light bends going from air into water." },
+      { title: "Rubber Band Sounds",
+        passage: "Mia stretched a rubber band across a box and plucked it. Then she stretched it tighter and plucked it again. The tighter band made a higher sound.",
+        q: "What caused the higher sound?",
+        choices: ["Stretching the rubber band tighter", "Using a bigger box", "Plucking more softly", "Using a different color band"],
+        explain: "The only change was making the band tighter, and that made the sound higher." },
+      { title: "Covering the Pot",
+        passage: "Two pots of water were heated on the stove at the same time. One pot had a lid and the other did not. The pot with the lid started to boil first.",
+        q: "What was the effect of putting a lid on the pot?",
+        choices: ["The water boiled sooner.", "The water never boiled.", "The water turned cold.", "The pot got lighter."],
+        explain: "The lid kept heat in, and that pot boiled first." },
+      { title: "Floating Test",
+        passage: "Ben dropped four objects into a tub of water: a cork, a rock, a plastic spoon, and a coin. The cork and the spoon floated. The rock and the coin sank to the bottom.",
+        q: "What can Ben conclude from his test?",
+        choices: ["Some objects float and some sink.", "All objects sink in water.", "Only metal things float.", "Water makes objects heavier."],
+        explain: "Two objects floated and two sank, so the evidence shows some float and some sink." },
+      { title: "Shady and Sunny Chocolate",
+        passage: "Zoe set one chocolate square in the sun and one in the shade on a warm day. After ten minutes, the square in the sun was soft and melted. The one in the shade was still mostly firm.",
+        q: "Which is the best conclusion from Zoe's test?",
+        choices: ["Sunlight made the chocolate melt faster.", "Shade makes chocolate melt faster.", "Chocolate never melts.", "Both squares melted the same amount."],
+        explain: "The sunny square melted and the shady one stayed firm, so sunlight made it melt faster." },
+      { title: "Bean Plant Water Test",
+        passage: "Leo grew three bean plants in the same kind of pot, soil, and sunny window. He gave each one a different amount of water every day. Everything else about the plants stayed the same.",
+        q: "What did Leo change in his test?",
+        choices: ["The amount of water each plant got", "The kind of pot", "The kind of soil", "The window the plants sat in"],
+        explain: "The pot, soil, and window stayed the same. Only the amount of water was different." },
+      { title: "Rug in the Hallway",
+        passage: "The school hallway was very noisy because footsteps bounced off the hard floor. The janitor laid down a long rug. After that, footsteps were much quieter.",
+        q: "What was the effect of laying down the rug?",
+        choices: ["Footsteps became quieter.", "The hallway became noisier.", "The floor became slippery.", "Students stopped walking in the hallway."],
+        explain: "After the rug was added, footsteps were much quieter. The soft rug soaks up sound." },
+      { title: "The Pinwheel",
+        passage: "Nora held a paper pinwheel near an open window. When the breeze blew in, the pinwheel spun quickly. When the wind stopped, the pinwheel stopped too.",
+        q: "What made the pinwheel spin?",
+        choices: ["Moving air from the breeze", "Light from the window", "Nora's voice", "The paper's colors"],
+        explain: "It spun when the breeze blew and stopped when the wind stopped, so moving air was the energy source." },
+      { title: "Ramp Races",
+        passage: "Jada rolled a toy car down a ramp and measured how far it went. Then she rolled it down the same ramp two more times and measured again. She wanted to make sure her first result wasn't just luck.",
+        q: "Why did Jada repeat her test?",
+        choices: ["To make sure her results were reliable, not just luck", "Because the car broke", "To use a different ramp", "Because she forgot to measure the first time"],
+        explain: "The last sentence says she wanted to make sure her first result wasn't just luck. Repeating a test makes results more reliable." }
+    ]
+  }
+];
+
+/* ---------- storage ---------- */
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { attempts: {}, best: {}, log: [] };
+}
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+let data = loadData();
+data.attempts = data.attempts || {}; data.best = data.best || {}; data.log = data.log || [];
+function logEvent(event, details) {
+  data.log.push({ time: new Date().toLocaleString(), event, details });
+  if (data.log.length > 500) data.log = data.log.slice(-500);
+  saveData();
+  renderParent();
+}
+
+/* ---------- state ---------- */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+let state;
+function startSet(idx) {
+  const set = SETS[idx];
+  state = {
+    setIdx: idx, cur: 0,
+    items: set.questions.map(q => ({
+      q, order: shuffle(q.choices.map((c, i) => i)), selected: null, checked: false, correct: false
+    }))
+  };
+  document.getElementById("quizArea").style.display = "";
+  document.getElementById("results").style.display = "none";
+  renderTabs();
+  render();
+  logEvent("Set started", "Set " + set.id + ": " + set.name);
+}
+
+/* ---------- rendering ---------- */
+function renderTabs() {
+  const el = document.getElementById("setTabs");
+  el.innerHTML = "";
+  SETS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "set-tab" + (state && state.setIdx === i ? " active" : "");
+    const best = data.best[s.id];
+    b.innerHTML = '<span class="tname">' + s.emoji + " Set " + s.id + ": " + s.name + "</span>" +
+      '<span class="tskill">' + s.skill + " · " + s.questions.length + " questions" +
+      (best != null ? " · Best: " + best + "%" : "") + "</span>" +
+      (best === 100 ? '<span class="ttrophy">' + s.trophy + "</span>" : "");
+    b.addEventListener("click", () => {
+      if (state && state.setIdx === i && document.getElementById("results").style.display === "none") return;
+      startSet(i);
+    });
+    el.appendChild(b);
+  });
+}
+
+function render() {
+  const set = SETS[state.setIdx];
+  const it = state.items[state.cur];
+  const total = state.items.length;
+
+  const dots = document.getElementById("dots");
+  dots.innerHTML = "";
+  state.items.forEach((x, i) => {
+    const d = document.createElement("button");
+    d.className = "dot" + (x.checked ? (x.correct ? " correct" : " incorrect") : "") + (i === state.cur ? " current" : "");
+    d.textContent = i + 1;
+    d.setAttribute("aria-label", "Question " + (i + 1));
+    d.addEventListener("click", () => { state.cur = i; render(); });
+    dots.appendChild(d);
+  });
+
+  document.getElementById("qnum").textContent = "Question " + (state.cur + 1) + " of " + total;
+  document.getElementById("qset").textContent = set.emoji + " " + set.name;
+  document.getElementById("ptitle").textContent = it.q.title;
+  document.getElementById("passage").textContent = it.q.passage;
+  document.getElementById("question").textContent = it.q.q;
+
+  const opts = document.getElementById("options");
+  opts.innerHTML = "";
+  it.order.forEach((ci, pos) => {
+    const b = document.createElement("button");
+    b.className = "option";
+    b.dataset.choice = ci;
+    if (it.selected === ci) b.classList.add("selected");
+    if (it.checked) {
+      b.disabled = true;
+      if (ci === 0) b.classList.add("correct");
+      else if (ci === it.selected) b.classList.add("wrong");
+    }
+    b.innerHTML = '<span class="letter">' + "ABCD"[pos] + "</span><span></span>";
+    b.lastChild.textContent = it.q.choices[ci];
+    b.addEventListener("click", () => { if (!it.checked) { it.selected = ci; render(); } });
+    opts.appendChild(b);
+  });
+
+  const fb = document.getElementById("feedback");
+  if (it.checked) {
+    fb.className = "feedback show " + (it.correct ? "good" : "bad");
+    fb.innerHTML = "<strong>" + (it.correct ? "✅ Correct! Great reading!" : "❌ Not quite. The correct answer is: " + escapeHtml(it.q.choices[0])) + "</strong><br>" + escapeHtml(it.q.explain);
+  } else {
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  }
+
+  document.getElementById("prevBtn").disabled = state.cur === 0;
+  const checkBtn = document.getElementById("checkBtn");
+  checkBtn.disabled = it.checked || it.selected === null;
+  const nextBtn = document.getElementById("nextBtn");
+  if (state.cur === total - 1) {
+    nextBtn.textContent = "🏁 See My Score";
+    nextBtn.className = "btn btn-finish";
+  } else {
+    nextBtn.textContent = "Next ➡";
+    nextBtn.className = "btn btn-next";
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ---------- actions ---------- */
+function checkAnswer() {
+  const it = state.items[state.cur];
+  if (it.checked || it.selected === null) return;
+  it.checked = true;
+  it.correct = it.selected === 0;
+  const set = SETS[state.setIdx];
+  logEvent("Answer checked", "Set " + set.id + " Q" + (state.cur + 1) + ": " + (it.correct ? "correct" : "incorrect"));
+  render();
+}
+
+function finishSet() {
+  const unanswered = state.items.filter(x => !x.checked).length;
+  if (unanswered > 0 && !confirm("You have " + unanswered + " question(s) not checked yet. They will count as incorrect. See your score anyway?")) return;
+  const set = SETS[state.setIdx];
+  const total = state.items.length;
+  const score = state.items.filter(x => x.checked && x.correct).length;
+  const pct = Math.round(score / total * 100);
+  data.attempts[set.id] = (data.attempts[set.id] || 0) + 1;
+  if (data.best[set.id] == null || pct > data.best[set.id]) data.best[set.id] = pct;
+  saveData();
+  logEvent("Set submitted", "Set " + set.id + ": " + score + "/" + total + " (" + pct + "%)");
+
+  let stars, msg;
+  if (pct === 100) { stars = "⭐⭐⭐"; msg = "🎉 PERFECT SCORE!"; }
+  else if (pct >= 80) { stars = "⭐⭐☆"; msg = "Wonderful reading!"; }
+  else if (pct >= 60) { stars = "⭐☆☆"; msg = "Good work!"; }
+  else { stars = "☆☆☆"; msg = "Nice try! Read the explanations and try again."; }
+
+  const r = document.getElementById("results");
+  let html = "<h2>🏁 Set Complete!</h2>" +
+    '<div class="stars">' + stars + "</div>" +
+    '<div class="score-big" id="scoreText">' + score + " / " + total + " (" + pct + "%)</div>" +
+    '<div class="msg">' + msg + "</div>" +
+    (pct === 100 ? '<div class="trophy">You earned the ' + set.trophy + " trophy!</div>" : "") +
+    '<div class="nav" style="justify-content:center"><button class="btn btn-check" id="retryBtn">🔁 Try This Set Again</button></div>' +
+    '<div class="review"><h3>📝 Answer Review</h3>';
+  state.items.forEach((x, i) => {
+    const ok = x.checked && x.correct;
+    const yours = x.selected === null ? "(no answer)" : x.q.choices[x.selected];
+    html += '<div class="review-item ' + (ok ? "ok" : "no") + '">' +
+      "<strong>" + (ok ? "✅" : "❌") + " Q" + (i + 1) + ". " + escapeHtml(x.q.q) + "</strong><br>" +
+      "Your answer: " + escapeHtml(yours) + "<br>" +
+      (ok ? "" : "Correct answer: " + escapeHtml(x.q.choices[0]) + "<br>") +
+      "<em>" + escapeHtml(x.q.explain) + "</em>" +
+      "<details><summary>📖 Re-read the passage: " + escapeHtml(x.q.title) + "</summary><p>" + escapeHtml(x.q.passage) + "</p></details>" +
+      "</div>";
+  });
+  html += "</div>";
+  r.innerHTML = html;
+  document.getElementById("quizArea").style.display = "none";
+  r.style.display = "";
+  document.getElementById("retryBtn").addEventListener("click", () => startSet(state.setIdx));
+  renderTabs();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (pct === 100) confetti();
+}
+
+function confetti() {
+  const c = document.getElementById("confetti");
+  const ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const colors = ["#0284c7", "#f59e0b", "#16a34a", "#dc2626", "#7c3aed"];
+  const parts = Array.from({ length: 140 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5,
+    vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3,
+    s: 5 + Math.random() * 6, col: colors[Math.floor(Math.random() * colors.length)], r: Math.random() * 6
+  }));
+  let frames = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += 0.1; ctx.fillStyle = p.col;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); ctx.restore(); });
+    if (++frames < 220) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+/* ---------- parent panel ---------- */
+function renderParent() {
+  const panel = document.getElementById("parentPanel");
+  if (!panel.classList.contains("show")) return;
+  document.getElementById("parentSummary").innerHTML = SETS.map(s =>
+    "<strong>" + s.emoji + " Set " + s.id + " (" + s.name + "):</strong> attempts " + (data.attempts[s.id] || 0) +
+    ", best " + (data.best[s.id] != null ? data.best[s.id] + "%" : "—") + (data.best[s.id] === 100 ? " 🏆" : "")
+  ).join("<br>");
+  const body = document.getElementById("logBody");
+  body.innerHTML = "";
+  data.log.slice().reverse().forEach(e => {
+    const tr = document.createElement("tr");
+    [e.time, e.event, e.details].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => { if (state.cur > 0) { state.cur--; render(); } });
+document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.cur < state.items.length - 1) { state.cur++; render(); } else finishSet();
+});
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("Clear all saved scores and the activity log for " + DATE_LABEL + "?")) return;
+  data = { attempts: {}, best: {}, log: [] };
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  renderTabs(); renderParent();
+});
+
+if (new URLSearchParams(location.search).get("check") === "true") {
+  document.getElementById("parentPanel").classList.add("show");
+}
+logEvent("Page loaded", "Reading " + DATE_LABEL + " opened");
+startSet(0);
+</script>
+</body>
+</html>
