@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Early U.S. Presidents — Packet with Sample Answers (8.5&quot; &times; 11&quot;)</title>
+<style>
+  :root {
+    --bg: #e5e7eb;
+    --bar-bg: #1f2937;
+    --bar-fg: #f9fafb;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --answer-btn: #0d9488;
+    --answer-btn-hover: #0f766e;
+    --answer-color: #1d4ed8;
+    --answer-bg: #eff6ff;
+    --muted: #9ca3af;
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: #111827;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand strong { font-size: 15px; letter-spacing: 0.2px; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls select, .controls button {
+    font: inherit;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    background: #374151;
+    color: #f9fafb;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .controls select { max-width: 260px; }
+  .controls button:hover { background: #4b5563; }
+  .controls button.active { background: #4b5563; border-color: #93c5fd; }
+  .controls button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .controls button.primary:hover { background: var(--accent-hover); }
+  .controls button.answer-toggle {
+    background: var(--answer-btn);
+    border-color: var(--answer-btn);
+    font-weight: 600;
+  }
+  .controls button.answer-toggle:hover { background: var(--answer-btn-hover); }
+  .controls button.answer-toggle.revealed {
+    background: #b45309;
+    border-color: #d97706;
+  }
+  .controls button.answer-toggle.revealed:hover {
+    background: #92400e;
+  }
+  .controls button:disabled { opacity: 0.6; cursor: wait; }
+
+  .packet-container {
+    padding: 24px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .packet-container.grid-mode {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+  .page-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .page-wrap.hidden { display: none; }
+  .page-label {
+    font-size: 12px;
+    color: #4b5563;
+    font-weight: 500;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .page-answer-btn {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #0d9488;
+    background: #f0fdfa;
+    color: #0f766e;
+    cursor: pointer;
+  }
+  .page-answer-btn:hover {
+    background: #ccfbf1;
+  }
+  .page-wrap.show-page-answers .page-answer-btn,
+  body.answers-visible .page-answer-btn {
+    background: #eff6ff;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+  }
+  .sheet-scaler {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+    border-radius: 2px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .grid-mode .sheet-scaler {
+    width: 255px;
+    height: 330px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .grid-mode .sheet-scaler:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  }
+  .grid-mode .page-sheet {
+    transform: scale(0.3125);
+    transform-origin: top left;
+  }
+
+  .single-nav {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .single-nav.visible { display: flex; justify-content: center; }
+  .single-nav button {
+    font: inherit;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    padding: 6px 12px;
+    cursor: pointer;
+    background: #1f2937;
+    color: #fff;
+  }
+
+  * { box-sizing: border-box; }
+  .page-sheet {
+    width: 8.5in;
+    height: 11in;
+    background: #ffffff;
+    color: #111111;
+    padding: 0.85in 0.9in;
+    position: relative;
+    overflow: hidden;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 11.5pt;
+    line-height: 1.38;
+  }
+
+  /* Sample Answer Styling — distinct font & color */
+  .sample-answer,
+  .sample-drawing,
+  .sample-check {
+    display: none;
+  }
+  body.answers-visible .sample-answer,
+  .page-wrap.show-page-answers .sample-answer {
+    display: inline;
+  }
+  body.answers-visible .sample-drawing,
+  .page-wrap.show-page-answers .sample-drawing {
+    display: flex;
+  }
+  body.answers-visible .sample-check,
+  .page-wrap.show-page-answers .sample-check {
+    display: inline-block;
+  }
+
+  .sample-answer {
+    font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--answer-color);
+    font-size: 10.5pt;
+    letter-spacing: 0.1px;
+  }
+  .sample-answer.title-ans {
+    font-size: 13.5pt;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--answer-color);
+  }
+  .sample-answer.cover-title-ans {
+    font-size: 20pt;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--answer-color);
+  }
+  .sample-answer.by-ans {
+    font-size: 13.5pt;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--answer-color);
+    padding-left: 8px;
+  }
+  .sample-check {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--answer-color);
+    font-size: 10.5pt;
+    text-align: center;
+    width: 100%;
+  }
+  .sample-drawing {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    background: #f8fbff;
+    text-align: center;
+    gap: 8px;
+  }
+  .sample-drawing svg {
+    max-width: 100%;
+    max-height: 82%;
+  }
+  .sample-drawing-caption {
+    font-family: "Trebuchet MS", "Gill Sans", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 9.5pt;
+    color: var(--answer-color);
+    line-height: 1.25;
+  }
+  .sample-badge {
+    display: none;
+    position: absolute;
+    top: 0.35in;
+    right: 0.45in;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--answer-color);
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  body.answers-visible .sample-badge,
+  .page-wrap.show-page-answers .sample-badge {
+    display: inline-block;
+  }
+
+  /* Page 1: Packet Cover */
+  .cover-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .cover-title {
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1a1a;
+    margin: -0.7in 0 0 0;
+  }
+  .handwritten-cover-name {
+    position: absolute;
+    left: 2.3in;
+    bottom: 0.72in;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    font-size: 16pt;
+    color: #3a3a3a;
+    transform: rotate(-1deg);
+  }
+
+  /* Lesson Divider Pages */
+  .lesson-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: "Century Gothic", "Avenir Next", "Trebuchet MS", Arial, sans-serif;
+  }
+  .lesson-page.framed {
+    border-left: 1px solid #222222;
+    border-bottom: 1px solid #222222;
+    margin: -0.45in;
+    padding: 0.45in;
+    height: calc(100% + 0.9in);
+    width: calc(100% + 0.9in);
+  }
+  .lesson-num {
+    font-size: 46pt;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+    margin: -0.6in 0 0.28in 0;
+  }
+  .lesson-sub {
+    font-size: 22pt;
+    font-weight: 300;
+    line-height: 1.35;
+    color: #222222;
+    max-width: 5.8in;
+  }
+
+  /* Reading Pages */
+  .reading-page {
+    padding: 0.72in 0.88in;
+    font-size: 10.5pt;
+    line-height: 1.24;
+  }
+  .reading-page h1 {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 10pt 0;
+  }
+  .reading-page h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin: 8pt 0 2pt 0;
+  }
+  .reading-page p {
+    margin: 0 0 5pt 0;
+    text-indent: 0.35in;
+    text-align: left;
+  }
+  .reading-page p.no-indent {
+    text-indent: 0;
+  }
+  .reading-page ul {
+    margin: 2pt 0 6pt 0.4in;
+    padding-left: 0.22in;
+  }
+  .reading-page ul ul {
+    margin: 1.5pt 0 2pt 0.2in;
+    list-style-type: circle;
+  }
+  .reading-page li {
+    margin-bottom: 1.5pt;
+  }
+
+  /* Directions & Rubric Pages */
+  .directions-page {
+    padding-top: 1.05in;
+    padding-left: 1.05in;
+    padding-right: 1.05in;
+    font-size: 11.5pt;
+    line-height: 1.42;
+  }
+  .dir-header {
+    margin-bottom: 12pt;
+  }
+  .dir-header .underlined-title {
+    text-decoration: underline;
+    display: inline-block;
+  }
+  .directions-page p {
+    margin: 0 0 11pt 0;
+  }
+  .directions-page ul.prompt-bullet {
+    margin: 0 0 12pt 0.35in;
+    padding-left: 0.2in;
+  }
+  .checklist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4pt 0 10pt 0;
+  }
+  .checklist-table td {
+    padding: 4pt 0;
+    vertical-align: top;
+    font-size: 11.5pt;
+  }
+  .check-item {
+    margin: 0 0 9pt 0;
+  }
+  .blank-line {
+    display: inline-block;
+    width: 0.6in;
+    border-bottom: 1px solid #111111;
+    margin-right: 6pt;
+    vertical-align: baseline;
+    text-align: center;
+  }
+  .order-list {
+    margin: 6pt 0 14pt 0.75in;
+    padding-left: 0.22in;
+  }
+  .order-list li {
+    margin-bottom: 1.5pt;
+  }
+  .rubric-score {
+    margin-top: 16pt;
+  }
+
+  /* Worksheet Pages (Drawing Box + 11 Ruled Lines) */
+  .worksheet-page {
+    padding: 0.85in 0.85in 0.75in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ws-title-line {
+    width: 68%;
+    border-bottom: 1px solid #222222;
+    height: 0.28in;
+    margin-top: 0.12in;
+    margin-bottom: 0.22in;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2px;
+  }
+  .ws-drawing-box {
+    width: 92%;
+    height: 3.65in;
+    border: 1.2px solid #222222;
+    margin-bottom: 0.16in;
+    overflow: hidden;
+  }
+  .ws-lines-table {
+    width: 88%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .ws-lines-table td {
+    height: 0.31in;
+    border-bottom: 1px solid #333333;
+    vertical-align: bottom;
+    padding: 0 4px 2px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .ws-handwriting {
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    font-size: 13pt;
+    color: #2b2b2b;
+    letter-spacing: 0.2px;
+  }
+  .ws-signature {
+    margin-top: 0.45in;
+    margin-left: -1.1in;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    font-size: 16pt;
+    color: #2b2b2b;
+    border-bottom: 1.5px solid #333333;
+    padding: 0 12px 1px 4px;
+    transform: rotate(-8deg);
+  }
+
+  /* Page 26: Book Cover Template */
+  .book-cover-template {
+    padding: 0.95in 0.95in 0.85in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bct-title-line {
+    width: 94%;
+    border-bottom: 1.2px solid #222222;
+    height: 0.38in;
+    margin-top: 0.15in;
+    margin-bottom: 0.42in;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3px;
+  }
+  .bct-box {
+    width: 94%;
+    height: 6.05in;
+    border: 1.2px solid #222222;
+    margin-bottom: 0.52in;
+    overflow: hidden;
+  }
+  .bct-by-row {
+    width: 94%;
+    display: flex;
+    align-items: flex-end;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13pt;
+    gap: 6px;
+  }
+  .bct-by-line {
+    flex: 1;
+    border-bottom: 1.2px solid #222222;
+    height: 1.2em;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 2px;
+  }
+
+  @page {
+    size: 8.5in 11in;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .toolbar, .page-label, .single-nav {
+      display: none !important;
+    }
+    .packet-container,
+    .packet-container.grid-mode {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .page-wrap, .page-wrap.hidden {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-wrap:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .sheet-scaler {
+      width: 8.5in !important;
+      height: 11in !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      transform: none !important;
+    }
+    .page-sheet {
+      width: 8.5in !important;
+      height: 11in !important;
+      transform: none !important;
+      zoom: 1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <strong>Unit 4: Early U.S. Presidents &mdash; Packet</strong>
+      <span>27 Pages &bull; Interactive Sample Answers &bull; 8.5&quot; &times; 11&quot; (US Letter)</span>
+    </div>
+    <div class="controls">
+      <button id="toggleAnswersBtn" class="answer-toggle" type="button" aria-pressed="false">Reveal Sample Answers</button>
+      <select id="pageSelect" aria-label="Jump to page"></select>
+      <button id="modeScroll" class="active" type="button">Packet View</button>
+      <button id="modeSingle" type="button">Single Page</button>
+      <button id="modeGrid" type="button">Grid</button>
+      <select id="zoomSelect" aria-label="Zoom">
+        <option value="0.75">75%</option>
+        <option value="1" selected>100% (8.5&quot;)</option>
+        <option value="1.15">115%</option>
+      </select>
+      <button id="downloadHtmlBtn" type="button">Download HTML</button>
+      <button id="downloadPdfBtn" class="primary" type="button">Download as PDF</button>
+      <button id="printBtn" type="button">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div id="singleNav" class="single-nav">
+    <button id="prevBtn" type="button">&larr; Prev</button>
+    <span id="singleCounter">Page 1 of 27</span>
+    <button id="nextBtn" type="button">Next &rarr;</button>
+  </div>
+
+  <main id="packet" class="packet-container">
+  <!-- PAGE 1 -->
+  <div class="page-wrap" id="page-1">
+    <div class="page-label"><span>1. Cover: Unit 4 — Early U.S. Presidents &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet cover-page">
+  <h1 class="cover-title">Unit 4: Early U.S.<br>Presidents</h1>
+  <div class="handwritten-cover-name">Miriam</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page-wrap" id="page-2">
+    <div class="page-label"><span>2. Lesson 40: Read Chapters 1 &amp; 2 &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num">Lesson 40</div>
+  <div class="lesson-sub">Read Chapters 1 &amp; 2</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page-wrap" id="page-3">
+    <div class="page-label"><span>3. Reading: George Washington and the New Government &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet reading-page">
+  <h1>George Washington and the New Government</h1>
+
+  <h2>Cabinet and Administration</h2>
+  <ul>
+    <li><strong>Administration-</strong> the officials making up the executive branch of the government, usually associated with a particular president, e.g., &ldquo;The Obama Administration&rdquo;</li>
+    <li><strong>Cabinet-</strong> a group of top officials appointed by the president, including the secretary of defense, secretary of state, etc.</li>
+  </ul>
+  <p>The first cabinet was made up of three executive departments: treasury, state, and war. They would meet with George Washington regularly which set precedent of holding regular cabinet meetings. In these meetings, they gave information and advice to the president. Their responsibilities and names of the cabinets have changed over the years. Today, there are 15 heads executive heads that meet with the president as his cabinet. These current departments are departments of agriculture, commerce, defense, education, energy, health and human services, housing and urban development, interior, justice, labor, state, transportation, treasury, veteran affairs, and the newest homeland security.</p>
+
+  <h2>First Presidential Election</h2>
+  <p>Electors met in their state capitals in January and February of 1789 and chose their first president. There were 69 electors in the first presidential election, and each elector could cast two votes. All 69 electors voted for George Washington. John Adams was the runner up, and therefore he became the vice president. The voting process is different today than it was back then. Now, the Electoral College is in place and functions to elect the president.</p>
+  <ul>
+    <li><strong>capital-</strong> the city that houses the government of a state or country</li>
+    <li><strong>Capitol-</strong> the building in Washington D.C., where Congress meets.</li>
+    <li><strong>Electoral College-</strong> a body of electors representing the states who cast votes for the election of the president.</li>
+    <li><strong>electors-</strong> member of the Electoral College, the people who actually vote for the president</li>
+  </ul>
+
+  <h2>George Washington</h2>
+  <p>George Washington was born in Virginia to a well-to-do family. He became a land surveyor by profession. George Washington served in the military during the French and Indian War and was a commander in chief for the Virginia militia. There, he had to train men to fight.</p>
+  <p>Washington had just won the war when elected and he was honest, had quiet determination, personal dignity, sense of responsibility, good judgment, and had a cautious approach. For those reasons he was a perfect candidate for president. Washington set certain precedents in office that remain today about presidency and how the government should run. First, he was to be addressed as &ldquo;Mr. President&rdquo; not &ldquo;Your Highness&rdquo;. Second, serve a maximum of two terms in office. Next, presidents will be advised by a group of experienced counselors (the cabinet). Last, the president will have a place in formulating and urging the passage of legislation even though Congress is responsible for making laws.</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page-wrap" id="page-4">
+    <div class="page-label"><span>4. Reading: Nation's Capital &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet reading-page">
+  <h2>Nation&rsquo;s Capital</h2>
+  <p>The new government started in New York City in 1789, moved to Philadelphia in 1790, but then made a final move to its own jurisdiction in 1799. This new area was named the District of Columbia; however, it was renamed Washington, District of Columbia (Washington D.C.) after George Washington died. The location of the capital was apart of controversy that arose between conflicting visions of how the U.S. should be developed. The new country was in a lot of debt, and Hamilton believed the states needed to help pay back that debt by paying federal taxes. The unpaid debt was blamed on moving the capital so many times.</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="page-wrap" id="page-5">
+    <div class="page-label"><span>5. Directions: George Washington (Page 1) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(George Washington, Page 1)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>What were four precedents he set that still stand today?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences, stating the four precedents)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 6: WORKSHEET 1 -->
+  <div class="page-wrap" id="page-6" data-has-answer="true">
+    <div class="page-label">
+      <span>6. Worksheet: George Washington (Page 1) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-6">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">George Washington</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of George Washington's four precedents">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#eef6ff"/>
+              <!-- 4 Precedent Cards -->
+              <rect x="20" y="20" width="230" height="88" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="135" y="52" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">1. "Mr. President"</text>
+              <text x="135" y="78" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">Simple title, not "Your Highness"</text>
+
+              <rect x="270" y="20" width="230" height="88" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+              <text x="385" y="52" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#0f766e">2. Two-Term Limit</text>
+              <text x="385" y="78" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">Served 2 terms (1789-1797)</text>
+
+              <rect x="20" y="124" width="230" height="88" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+              <text x="135" y="156" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#b45309">3. Presidential Cabinet</text>
+              <text x="135" y="182" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">Regular meetings with advisors</text>
+
+              <rect x="270" y="124" width="230" height="88" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+              <text x="385" y="156" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9">4. Urging Legislation</text>
+              <text x="385" y="182" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">Helping propose &amp; shape laws</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: George Washington's Four Lasting Presidential Precedents</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">George Washington set four important precedents as the first U.S.</span></td></tr>
+          <tr><td><span class="sample-answer">president that still stand today. First, he asked to be addressed as</span></td></tr>
+          <tr><td><span class="sample-answer">&ldquo;Mr. President&rdquo; instead of &ldquo;Your Highness.&rdquo; Second, he chose to serve</span></td></tr>
+          <tr><td><span class="sample-answer">a maximum of two terms in office. Third, he met regularly with a</span></td></tr>
+          <tr><td><span class="sample-answer">cabinet of experienced advisors to help guide his decisions. Finally,</span></td></tr>
+          <tr><td><span class="sample-answer">he established that the president has a role in proposing and urging</span></td></tr>
+          <tr><td><span class="sample-answer">the passage of laws, even though Congress writes them.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 7 -->
+  <div class="page-wrap" id="page-7">
+    <div class="page-label"><span>7. Lesson 41: Read Chapter 6 (Jefferson) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num">Lesson 41</div>
+  <div class="lesson-sub">Read Chapter 6: &ldquo;The Many Sided Jefferson&rdquo;</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 8 -->
+  <div class="page-wrap" id="page-8">
+    <div class="page-label"><span>8. Directions: Louisiana Purchase (Page 2) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(Thomas Jefferson and The Louisiana Purchase, Page 2)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>What did the Louisiana Purchas help the U.S. do?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 9: WORKSHEET 2 -->
+  <div class="page-wrap" id="page-9" data-has-answer="true">
+    <div class="page-label">
+      <span>9. Worksheet: Louisiana Purchase (Page 2) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-9">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">The Louisiana Purchase</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map illustration of the 1803 Louisiana Purchase">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#fefce8"/>
+              <!-- Simplified U.S. regions -->
+              <path d="M55,60 L155,55 L170,155 L70,175 Z" fill="#e5e7eb" stroke="#64748b" stroke-width="1.5"/>
+              <text x="110" y="118" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" fill="#475569">Spanish /</text>
+              <text x="110" y="133" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" fill="#475569">Oregon Land</text>
+
+              <path d="M155,40 L295,48 L315,175 L255,190 L170,155 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="235" y="102" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">LOUISIANA</text>
+              <text x="235" y="121" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">PURCHASE</text>
+              <text x="235" y="141" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" fill="#1e40af">1803 &bull; $15 Million</text>
+
+              <path d="M295,48 L445,45 L455,160 L345,180 L315,175 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+              <text x="380" y="105" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="13" font-weight="bold" fill="#166534">Original U.S.</text>
+              <text x="380" y="124" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" fill="#166534">States &amp; Territories</text>
+
+              <!-- Mississippi River line -->
+              <path d="M295,52 C305,95 298,135 312,176" fill="none" stroke="#0284c7" stroke-width="4"/>
+              <circle cx="312" cy="176" r="5" fill="#dc2626"/>
+              <text x="368" y="198" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#dc2626">New Orleans &amp; Mississippi River</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: The 1803 Louisiana Purchase Doubled the Size of the United States</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">In 1803, President Thomas Jefferson bought the Louisiana Territory</span></td></tr>
+          <tr><td><span class="sample-answer">from France, which helped the United States double in size. The</span></td></tr>
+          <tr><td><span class="sample-answer">Louisiana Purchase gave American farmers full access to the</span></td></tr>
+          <tr><td><span class="sample-answer">Mississippi River and the port of New Orleans for shipping goods.</span></td></tr>
+          <tr><td><span class="sample-answer">It also opened huge new lands for westward settlement, farming,</span></td></tr>
+          <tr><td><span class="sample-answer">and exploration by Lewis and Clark.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 10 -->
+  <div class="page-wrap" id="page-10">
+    <div class="page-label"><span>10. Lesson 42: Read Chapter 7 (Mr. Madison's War) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page framed">
+  <div class="lesson-num">Lesson 42</div>
+  <div class="lesson-sub">Read Chapter 7: &ldquo;Mr.<br>Madison&rsquo;s War&rdquo;</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 11 -->
+  <div class="page-wrap" id="page-11">
+    <div class="page-label"><span>11. Directions: The War of 1812 (Page 3) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(The War of 1812, Page 3)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>What was the cause and effect of the War of 1812?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences and state <strong>both</strong> the cause and the effect of the War of 1812)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 12: WORKSHEET 3 -->
+  <div class="page-wrap" id="page-12" data-has-answer="true">
+    <div class="page-label">
+      <span>12. Worksheet: The War of 1812 (Page 3) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-12">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">The War of 1812</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cause and effect illustration of the War of 1812">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#fef2f2"/>
+              <!-- Cause Box -->
+              <rect x="18" y="28" width="215" height="174" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+              <text x="125" y="56" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#b91c1c">CAUSES</text>
+              <text x="125" y="88" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; British impressment</text>
+              <text x="125" y="106" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">of U.S. sailors</text>
+              <text x="125" y="134" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; Interference with</text>
+              <text x="125" y="152" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">American sea trade</text>
+              <text x="125" y="180" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; Frontier conflicts</text>
+
+              <!-- Arrow -->
+              <line x1="242" y1="115" x2="274" y2="115" stroke="#1d4ed8" stroke-width="5"/>
+              <polygon points="274,104 290,115 274,126" fill="#1d4ed8"/>
+
+              <!-- Effect Box -->
+              <rect x="296" y="28" width="206" height="174" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="399" y="56" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">EFFECTS</text>
+              <text x="399" y="88" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; Stronger U.S. pride</text>
+              <text x="399" y="106" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&amp; national unity</text>
+              <text x="399" y="134" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; Global respect for</text>
+              <text x="399" y="152" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">U.S. independence</text>
+              <text x="399" y="180" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">&bull; Star-Spangled Banner</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: Causes and Effects of the War of 1812</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">The War of 1812 was caused by Great Britain interfering with U.S.</span></td></tr>
+          <tr><td><span class="sample-answer">trade, forcing American sailors into the British navy (impressment),</span></td></tr>
+          <tr><td><span class="sample-answer">and supporting frontier attacks against American settlers. As an</span></td></tr>
+          <tr><td><span class="sample-answer">effect of the war, the United States earned respect from foreign</span></td></tr>
+          <tr><td><span class="sample-answer">nations, grew more unified and patriotic, boosted its own factories,</span></td></tr>
+          <tr><td><span class="sample-answer">and gained its national anthem, &ldquo;The Star-Spangled Banner.&rdquo;</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 13 -->
+  <div class="page-wrap" id="page-13">
+    <div class="page-label"><span>13. Lesson 43: Read Chapter 8 (Monroe &amp; Second Adams) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num">Lesson 43</div>
+  <div class="lesson-sub">Read Chapter 8: &ldquo;Monroe<br>and the Second Adams&rdquo;</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 14 -->
+  <div class="page-wrap" id="page-14">
+    <div class="page-label"><span>14. Directions: The Monroe Doctrine (Page 4) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(The Monroe Doctrine, Page 4)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>What was the Monroe Doctrine, and why was it important?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 15: WORKSHEET 4 -->
+  <div class="page-wrap" id="page-15" data-has-answer="true">
+    <div class="page-label">
+      <span>15. Worksheet: The Monroe Doctrine (Page 4) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-15">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">The Monroe Doctrine</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of the Monroe Doctrine protecting the Western Hemisphere">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#ecfeff"/>
+              <!-- Western Hemisphere -->
+              <circle cx="145" cy="115" r="82" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M115,58 L165,68 L155,105 L125,112 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+              <path d="M145,118 L180,130 L165,180 L140,175 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+              <text x="145" y="214" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">The Americas (Protected)</text>
+
+              <!-- Stop Barrier -->
+              <line x1="275" y1="22" x2="275" y2="208" stroke="#dc2626" stroke-width="4" stroke-dasharray="10,6"/>
+              <rect x="235" y="92" width="80" height="44" rx="6" fill="#dc2626"/>
+              <text x="275" y="112" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">NO NEW</text>
+              <text x="275" y="128" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">COLONIES</text>
+
+              <!-- Europe -->
+              <rect x="348" y="65" width="142" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+              <text x="419" y="106" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" font-weight="bold" fill="#92400e">European</text>
+              <text x="419" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" font-weight="bold" fill="#92400e">Powers</text>
+              <text x="419" y="148" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" fill="#78350f">Keep Out (1823)</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: President James Monroe Warning Europe Not to Colonize the Americas</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">The Monroe Doctrine was a foreign policy statement issued by President</span></td></tr>
+          <tr><td><span class="sample-answer">James Monroe in 1823 warning European nations not to create new</span></td></tr>
+          <tr><td><span class="sample-answer">colonies or interfere in the Western Hemisphere. It was important</span></td></tr>
+          <tr><td><span class="sample-answer">because it protected newly independent Latin American countries</span></td></tr>
+          <tr><td><span class="sample-answer">from European takeover and showed the world that the United States</span></td></tr>
+          <tr><td><span class="sample-answer">was a strong nation willing to defend the Americas.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 16 -->
+  <div class="page-wrap" id="page-16">
+    <div class="page-label"><span>16. Lesson 44: Read Chapter 9 (Jackson) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num">Lesson 44</div>
+  <div class="lesson-sub">Read Chapter 9: &ldquo;Jackson<br>and the Common Man&rdquo;</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 17 -->
+  <div class="page-wrap" id="page-17">
+    <div class="page-label"><span>17. Directions: Andrew Jackson (Page 5) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(Andrew Jackson: A Common Man, Page 5)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>Why was Andrew Jackson called &ldquo;the Common Man&rdquo;?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 18: WORKSHEET 5 (Preserves Miriam's start) -->
+  <div class="page-wrap" id="page-18" data-has-answer="true">
+    <div class="page-label">
+      <span>18. Worksheet: Andrew Jackson (Page 5 - Miriam) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-18">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">Andrew Jackson: The Common Man</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Andrew Jackson from log cabin to the White House">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#f0fdf4"/>
+              <!-- Log Cabin -->
+              <rect x="42" y="105" width="135" height="82" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+              <polygon points="32,105 110,50 188,105" fill="#78350f"/>
+              <rect x="92" y="142" width="32" height="45" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/>
+              <text x="110" y="208" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Frontier Roots</text>
+
+              <!-- Arrow -->
+              <line x1="205" y1="130" x2="285" y2="130" stroke="#1d4ed8" stroke-width="5"/>
+              <polygon points="285,118 305,130 285,142" fill="#1d4ed8"/>
+              <text x="250" y="112" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">7th President</text>
+
+              <!-- White House -->
+              <rect x="330" y="98" width="150" height="89" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <polygon points="365,98 405,68 445,98" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+              <line x1="378" y1="98" x2="378" y2="187" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="405" y1="98" x2="405" y2="187" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="432" y1="98" x2="432" y2="187" stroke="#94a3b8" stroke-width="4"/>
+              <text x="405" y="208" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Voice for Everyday People</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: Andrew Jackson Rose from a Poor Frontier Family to the White House</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="ws-handwriting">Andrew Jackson was called the common man. He was</span></td></tr>
+          <tr><td><span class="sample-answer">born into a poor frontier family instead of a wealthy background,</span></td></tr>
+          <tr><td><span class="sample-answer">and he worked his way up to become a war hero and president.</span></td></tr>
+          <tr><td><span class="sample-answer">Ordinary farmers and workers felt he understood their struggles.</span></td></tr>
+          <tr><td><span class="sample-answer">He stood up for everyday citizens, supported expanding voting</span></td></tr>
+          <tr><td><span class="sample-answer">rights to more people, and even welcomed the public to his</span></td></tr>
+          <tr><td><span class="sample-answer">inauguration celebration at the White House.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+        <div class="ws-signature">Miriam</div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 19 -->
+  <div class="page-wrap" id="page-19">
+    <div class="page-label"><span>19. Lesson 45: Cover Page &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num" style="margin-top: 0;">Lesson 45</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 20 -->
+  <div class="page-wrap" id="page-20">
+    <div class="page-label"><span>20. Reading: Political Parties &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet reading-page">
+  <h1>Political Parties</h1>
+
+  <h2>First Political Parties:</h2>
+  <p class="no-indent">The Federalists vs. Anti-Federalists:</p>
+  <ul>
+    <li>Federalists: led by Alexander Hamilton and James Madison
+      <ul>
+        <li>Wanted the constitution ratified (approved)</li>
+        <li>desired a strong central government</li>
+      </ul>
+    </li>
+    <li>Anti-Federalists: led by Patrick Henry
+      <ul>
+        <li>opposed ratification of the constitution</li>
+        <li>they feared a strong central government and wanted states to have more power</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>After Washington took office</h2>
+  <ul>
+    <li>Hamilton believed country needed to be economically secure</li>
+    <li>repay its debts from the Revolutionary War</li>
+    <li>raise money for defense.</li>
+    <li>strong central government</li>
+    <li>U.S. should remain neutral on foreign affairs to take time to develop as a country.</li>
+    <li>Jefferson and the Anti-Federalist believed that the country should run on small farmers with little power in the central government and more power in the states.</li>
+    <li>Jefferson and Anti-Federalist also sympathized with the revolutionists in France.</li>
+  </ul>
+
+  <h2>Constructionists</h2>
+  <ul>
+    <li>&ldquo;Loose constructionists&rdquo; believed that the Constitution was only a sketch of how the government should be run.</li>
+    <li>&ldquo;Strict constructionists&rdquo; believe that we must follow the Constitution word for word.</li>
+    <li>The two opposing views became the basis for political parties.</li>
+  </ul>
+
+  <h2>Political Parties today:</h2>
+  <ul>
+    <li>Major parties today are the Republicans and Democrats.</li>
+    <li>Both parties today, although similar in name, cannot be identified by the groups in the early years.</li>
+    <li>Although there are two major parties today, since the Civil War there have been many other parties- Whig, Know-Nothing, Free Soil, Progressive (Bull Moose), Dixiecrats, American Independent, Independent, Communist, and Libertarian, among others.</li>
+    <li>Out of those, the Whig party was the most popular and had more appeal.</li>
+    <li>Most of the presidents elected came from the Republican and Democratic parties.</li>
+  </ul>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 21 -->
+  <div class="page-wrap" id="page-21">
+    <div class="page-label"><span>21. Directions: Political Parties (Page 6) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(Political Parties: Federalists vs. Anti-Federalists, Page 6)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>What did the federalists believe and what the anti-federalists believe?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 22: WORKSHEET 6 -->
+  <div class="page-wrap" id="page-22" data-has-answer="true">
+    <div class="page-label">
+      <span>22. Worksheet: Political Parties (Page 6) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-22">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">Political Parties</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of Federalists and Anti-Federalists">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#f5f3ff"/>
+              <!-- Federalists -->
+              <rect x="18" y="24" width="225" height="182" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="130" y="54" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#1d4ed8">FEDERALISTS</text>
+              <text x="130" y="75" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-style="italic" fill="#475569">Hamilton &amp; Madison</text>
+              <text x="130" y="106" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Ratify the Constitution</text>
+              <text x="130" y="132" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Strong central government</text>
+              <text x="130" y="158" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Repay war debts &amp; stay neutral</text>
+              <text x="130" y="184" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Loose constructionists</text>
+
+              <text x="260" y="122" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#64748b">VS.</text>
+
+              <!-- Anti-Federalists -->
+              <rect x="277" y="24" width="225" height="182" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+              <text x="390" y="54" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#0f766e">ANTI-FEDERALISTS</text>
+              <text x="390" y="75" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-style="italic" fill="#475569">Patrick Henry &amp; Jefferson</text>
+              <text x="390" y="106" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Opposed ratification at first</text>
+              <text x="390" y="132" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; More power to the states</text>
+              <text x="390" y="158" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Nation of small farmers</text>
+              <text x="390" y="184" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#1e293b">&bull; Strict constructionists</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: Federalists vs. Anti-Federalists</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">Federalists, led by Alexander Hamilton and James Madison, believed</span></td></tr>
+          <tr><td><span class="sample-answer">in ratifying the Constitution, building a strong central government,</span></td></tr>
+          <tr><td><span class="sample-answer">repaying war debts, and interpreting the Constitution loosely.</span></td></tr>
+          <tr><td><span class="sample-answer">Anti-Federalists, including Patrick Henry and Thomas Jefferson,</span></td></tr>
+          <tr><td><span class="sample-answer">feared a strong central government, wanted states to have more</span></td></tr>
+          <tr><td><span class="sample-answer">power, favored small farmers, and believed the Constitution should</span></td></tr>
+          <tr><td><span class="sample-answer">be followed strictly word for word.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 23 -->
+  <div class="page-wrap" id="page-23">
+    <div class="page-label"><span>23. Lesson 46: Cover Page &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet lesson-page">
+  <div class="lesson-num" style="margin-top: 0;">Lesson 46</div>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 24 -->
+  <div class="page-wrap" id="page-24">
+    <div class="page-label"><span>24. Directions: Early Presidents &amp; Influence (Page 7) &bull; 8.5&quot; &times; 11&quot;</span></div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <div class="dir-header">
+    <div>Early Presidents Book Directions</div>
+    <div>(Early Presidents and their Influence, Page 7)</div>
+  </div>
+  <p>Complete one page for your early Presidents book by answering the following question using a complete sentence:</p>
+  <ul class="prompt-bullet">
+    <li>How have the decisions of the early presidents continued to influence us today?</li>
+  </ul>
+  <p>The following information must be included on the page of the book:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Title at the top of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Colored picture that takes up the center of the page</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">X</span></span>Fact at the bottom of the page (use complete sentences)</p>
+  <p>Be sure to use proper CUPS (capitalization, usage, punctuation and spelling).</p>
+
+  <p style="margin-top: 20pt;">Once your last page is finished, put all of you pages together like a book in the correct order:</p>
+  <ol class="order-list">
+    <li>George Washington</li>
+    <li>Louisiana Purchase</li>
+    <li>War of 1812</li>
+    <li>Monroe Doctrine</li>
+    <li>Andrew Jackson: The Common Man</li>
+    <li>Political Parties</li>
+    <li>Early Presidents and their Influence</li>
+  </ol>
+</section>
+    </div>
+  </div>
+
+  <!-- PAGE 25: WORKSHEET 7 -->
+  <div class="page-wrap" id="page-25" data-has-answer="true">
+    <div class="page-label">
+      <span>25. Worksheet: Early Presidents &amp; Influence (Page 7) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-25">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet worksheet-page">
+        <span class="sample-badge">Sample Answer</span>
+        <div class="ws-title-line"><span class="sample-answer title-ans">Early Presidents and Their Influence</span></div>
+        <div class="ws-drawing-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 520 230" width="500" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline showing lasting influence of early U.S. presidents">
+              <rect x="0" y="0" width="520" height="230" rx="10" fill="#eff6ff"/>
+              <!-- Connecting line -->
+              <line x1="65" y1="115" x2="455" y2="115" stroke="#1d4ed8" stroke-width="4"/>
+
+              <circle cx="75" cy="115" r="38" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="75" y="111" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Cabinet &amp;</text>
+              <text x="75" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">2 Terms</text>
+
+              <circle cx="198" cy="115" r="38" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+              <text x="198" y="111" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">U.S. Land</text>
+              <text x="198" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">&amp; Borders</text>
+
+              <circle cx="322" cy="115" r="38" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+              <text x="322" y="111" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Foreign</text>
+              <text x="322" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#b45309">Policy</text>
+
+              <circle cx="445" cy="115" r="38" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+              <text x="445" y="111" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#6d28d9">Political</text>
+              <text x="445" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="bold" fill="#6d28d9">Parties</text>
+
+              <text x="260" y="38" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a">Early Decisions &rarr; Modern America</text>
+              <text x="260" y="196" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#334155">Washington &bull; Jefferson &bull; Madison &bull; Monroe &bull; Jackson</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Illustration: How Early Presidential Decisions Shape the United States Today</div>
+          </div>
+        </div>
+        <table class="ws-lines-table" aria-label="Writing lines">
+          <tr><td><span class="sample-answer">The decisions of early U.S. presidents continue to shape our country</span></td></tr>
+          <tr><td><span class="sample-answer">today in many ways. Presidents still rely on a cabinet and follow</span></td></tr>
+          <tr><td><span class="sample-answer">George Washington&rsquo;s two-term tradition, while the Louisiana Purchase</span></td></tr>
+          <tr><td><span class="sample-answer">helped form the map of the modern United States. In addition, the</span></td></tr>
+          <tr><td><span class="sample-answer">Monroe Doctrine guided American foreign policy for generations, and</span></td></tr>
+          <tr><td><span class="sample-answer">early debates created the two-party political system we still use today.</span></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+          <tr><td></td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 26: BOOK COVER TEMPLATE -->
+  <div class="page-wrap" id="page-26" data-has-answer="true">
+    <div class="page-label">
+      <span>26. Book Cover Template (By Line) &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-26">Reveal Answer</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet book-cover-template">
+        <span class="sample-badge">Sample Cover</span>
+        <div class="bct-title-line"><span class="sample-answer cover-title-ans">Early U.S. Presidents</span></div>
+        <div class="bct-box">
+          <div class="sample-drawing">
+            <svg viewBox="0 0 460 460" width="440" height="430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample book cover illustration for Early U.S. Presidents">
+              <rect x="0" y="0" width="460" height="460" rx="12" fill="#eff6ff"/>
+              <rect x="16" y="16" width="428" height="428" rx="8" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="10,6"/>
+              <!-- Patriotic Banner -->
+              <rect x="46" y="48" width="368" height="42" rx="6" fill="#1d4ed8"/>
+              <text x="230" y="75" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">UNIT 4 HISTORY BOOK</text>
+              <!-- Stars -->
+              <text x="230" y="128" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="24" fill="#dc2626">&#9733;  &#9733;  &#9733;  &#9733;  &#9733;</text>
+              <!-- Capitol / White House Emblem -->
+              <rect x="115" y="210" width="230" height="105" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+              <polygon points="150,210 230,158 310,210" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/>
+              <line x1="165" y1="210" x2="165" y2="315" stroke="#93c5fd" stroke-width="6"/>
+              <line x1="208" y1="210" x2="208" y2="315" stroke="#93c5fd" stroke-width="6"/>
+              <line x1="252" y1="210" x2="252" y2="315" stroke="#93c5fd" stroke-width="6"/>
+              <line x1="295" y1="210" x2="295" y2="315" stroke="#93c5fd" stroke-width="6"/>
+              <rect x="95" y="315" width="270" height="12" fill="#1e3a8a"/>
+              <!-- Names -->
+              <text x="230" y="365" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">Washington &bull; Jefferson &bull; Madison</text>
+              <text x="230" y="390" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">Monroe &bull; Jackson</text>
+            </svg>
+            <div class="sample-drawing-caption">Sample Book Cover Illustration</div>
+          </div>
+        </div>
+        <div class="bct-by-row">
+          <span>By,</span>
+          <span class="bct-by-line"><span class="sample-answer by-ans">Miriam</span></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 27: RUBRIC -->
+  <div class="page-wrap" id="page-27" data-has-answer="true">
+    <div class="page-label">
+      <span>27. Early Presidents Book Rubric &bull; 8.5&quot; &times; 11&quot;</span>
+      <button type="button" class="page-answer-btn" data-target="page-27">Reveal Sample Score</button>
+    </div>
+    <div class="sheet-scaler">
+      <section class="page-sheet directions-page">
+  <span class="sample-badge">Sample Full Score</span>
+  <div class="dir-header">
+    <div class="underlined-title">Early Presidents Book Rubric:</div>
+  </div>
+  <p>Each page must include the following information: (Each page is worth 13 Points)</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">2/2</span></span>Title: Title of topic or person (2 point)</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">2/2</span></span>Contains a colored picture representing the topic of the page (2 points)</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">2/2</span></span>Picture is colored (2 Points)</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">5/5</span></span>The fact answers the question completely and accurately with a complete sentence or sentences (5 points)</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">2/2</span></span>The Page is edited for CUPS (2 points)</p>
+
+  <p style="margin-top: 16pt;">Final product:</p>
+  <p class="check-item"><span class="blank-line"><span class="sample-check">5/5</span></span>The pages of the book should be assembled in the correct order (5 points)</p>
+  <ol class="order-list">
+    <li>George Washington</li>
+    <li>Louisiana Purchase</li>
+    <li>War of 1812</li>
+    <li>Monroe Doctrine</li>
+    <li>Andrew Jackson: The Common Man</li>
+    <li>Political Parties</li>
+    <li>Early Presidents and their Influence</li>
+  </ol>
+
+  <p class="check-item" style="margin-top: 14pt;"><span class="blank-line"><span class="sample-check">4/4</span></span>The book is your best effort (4 points)</p>
+  <p class="rubric-score"><span class="blank-line" style="margin-right: 1pt;"><span class="sample-check">100</span></span>/100</p>
+</section>
+    </div>
+  </div>
+  </main>
+
+<script>
+const TITLES = [
+  "1. Cover: Unit 4 \u2014 Early U.S. Presidents",
+  "2. Lesson 40: Read Chapters 1 & 2",
+  "3. Reading: George Washington and the New Government",
+  "4. Reading: Nation's Capital",
+  "5. Directions: George Washington (Page 1)",
+  "6. Worksheet: George Washington (Page 1) \u2605",
+  "7. Lesson 41: Read Chapter 6 (Jefferson)",
+  "8. Directions: Louisiana Purchase (Page 2)",
+  "9. Worksheet: Louisiana Purchase (Page 2) \u2605",
+  "10. Lesson 42: Read Chapter 7 (Mr. Madison's War)",
+  "11. Directions: The War of 1812 (Page 3)",
+  "12. Worksheet: The War of 1812 (Page 3) \u2605",
+  "13. Lesson 43: Read Chapter 8 (Monroe & Second Adams)",
+  "14. Directions: The Monroe Doctrine (Page 4)",
+  "15. Worksheet: The Monroe Doctrine (Page 4) \u2605",
+  "16. Lesson 44: Read Chapter 9 (Jackson)",
+  "17. Directions: Andrew Jackson (Page 5)",
+  "18. Worksheet: Andrew Jackson (Page 5 - Miriam) \u2605",
+  "19. Lesson 45: Cover Page",
+  "20. Reading: Political Parties",
+  "21. Directions: Political Parties (Page 6)",
+  "22. Worksheet: Political Parties (Page 6) \u2605",
+  "23. Lesson 46: Cover Page",
+  "24. Directions: Early Presidents & Influence (Page 7)",
+  "25. Worksheet: Early Presidents & Influence (Page 7) \u2605",
+  "26. Book Cover Template (By Line) \u2605",
+  "27. Early Presidents Book Rubric \u2605"
+];
+
+const packetEl = document.getElementById('packet');
+const pageSelect = document.getElementById('pageSelect');
+const zoomSelect = document.getElementById('zoomSelect');
+const singleNav = document.getElementById('singleNav');
+const singleCounter = document.getElementById('singleCounter');
+const modeScrollBtn = document.getElementById('modeScroll');
+const modeSingleBtn = document.getElementById('modeSingle');
+const modeGridBtn = document.getElementById('modeGrid');
+const toggleAnswersBtn = document.getElementById('toggleAnswersBtn');
+const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+const downloadBtn = document.getElementById('downloadPdfBtn');
+const printBtn = document.getElementById('printBtn');
+
+let mode = 'scroll';
+let currentPage = 1;
+let answersVisible = false;
+
+TITLES.forEach((t, idx) => {
+  const pnum = idx + 1;
+  const opt = document.createElement('option');
+  opt.value = pnum;
+  opt.textContent = t;
+  pageSelect.appendChild(opt);
+
+  const scaler = document.querySelector('#page-' + pnum + ' .sheet-scaler');
+  scaler.addEventListener('click', () => {
+    if (mode === 'grid') {
+      currentPage = pnum;
+      setMode('single');
+    }
+  });
+});
+
+function syncAnswerButtons() {
+  toggleAnswersBtn.textContent = answersVisible ? 'Hide Sample Answers' : 'Reveal Sample Answers';
+  toggleAnswersBtn.classList.toggle('revealed', answersVisible);
+  toggleAnswersBtn.setAttribute('aria-pressed', String(answersVisible));
+  document.body.classList.toggle('answers-visible', answersVisible);
+
+  document.querySelectorAll('.page-answer-btn').forEach((btn) => {
+    const wrap = document.getElementById(btn.dataset.target);
+    const isShown = answersVisible || wrap.classList.contains('show-page-answers');
+    const isRubric = btn.dataset.target === 'page-27';
+    btn.textContent = isShown
+      ? (isRubric ? 'Hide Sample Score' : 'Hide Answer')
+      : (isRubric ? 'Reveal Sample Score' : 'Reveal Answer');
+  });
+}
+
+toggleAnswersBtn.addEventListener('click', () => {
+  answersVisible = !answersVisible;
+  if (!answersVisible) {
+    document.querySelectorAll('.page-wrap.show-page-answers').forEach((w) => w.classList.remove('show-page-answers'));
+  }
+  syncAnswerButtons();
+});
+
+document.querySelectorAll('.page-answer-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const wrap = document.getElementById(btn.dataset.target);
+    if (answersVisible) {
+      // Switch from global to individual if user clicks hide on one page
+      answersVisible = false;
+      document.querySelectorAll('.page-wrap[data-has-answer="true"]').forEach((w) => {
+        if (w !== wrap) w.classList.add('show-page-answers');
+      });
+      wrap.classList.remove('show-page-answers');
+    } else {
+      wrap.classList.toggle('show-page-answers');
+    }
+    syncAnswerButtons();
+  });
+});
+
+function applyZoom() {
+  const scale = parseFloat(zoomSelect.value);
+  document.querySelectorAll('.page-wrap').forEach((wrap) => {
+    const scaler = wrap.querySelector('.sheet-scaler');
+    const sheet = wrap.querySelector('.page-sheet');
+    if (mode === 'grid') {
+      scaler.style.width = '';
+      scaler.style.height = '';
+      sheet.style.transform = '';
+      return;
+    }
+    const baseW = 8.5 * 96;
+    const baseH = 11 * 96;
+    const maxScale = Math.min(scale, (window.innerWidth - 32) / baseW);
+    scaler.style.width = (baseW * maxScale) + 'px';
+    scaler.style.height = (baseH * maxScale) + 'px';
+    sheet.style.transform = 'scale(' + maxScale + ')';
+    sheet.style.transformOrigin = 'top left';
+  });
+}
+
+function setMode(nextMode) {
+  mode = nextMode;
+  modeScrollBtn.classList.toggle('active', mode === 'scroll');
+  modeSingleBtn.classList.toggle('active', mode === 'single');
+  modeGridBtn.classList.toggle('active', mode === 'grid');
+  packetEl.classList.toggle('grid-mode', mode === 'grid');
+  singleNav.classList.toggle('visible', mode === 'single');
+  zoomSelect.disabled = (mode === 'grid');
+
+  document.querySelectorAll('.page-wrap').forEach((el, idx) => {
+    const pnum = idx + 1;
+    el.classList.toggle('hidden', mode === 'single' && pnum !== currentPage);
+  });
+  singleCounter.textContent = 'Page ' + currentPage + ' of ' + TITLES.length;
+  pageSelect.value = String(currentPage);
+  applyZoom();
+}
+
+pageSelect.addEventListener('change', () => {
+  currentPage = parseInt(pageSelect.value, 10);
+  if (mode === 'single') {
+    setMode('single');
+  } else {
+    if (mode === 'grid') setMode('scroll');
+    document.getElementById('page-' + currentPage).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+modeScrollBtn.addEventListener('click', () => setMode('scroll'));
+modeSingleBtn.addEventListener('click', () => setMode('single'));
+modeGridBtn.addEventListener('click', () => setMode('grid'));
+zoomSelect.addEventListener('change', applyZoom);
+window.addEventListener('resize', applyZoom);
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (currentPage > 1) { currentPage--; setMode('single'); }
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (currentPage < TITLES.length) { currentPage++; setMode('single'); }
+});
+document.addEventListener('keydown', (e) => {
+  if (mode !== 'single') return;
+  if (e.key === 'ArrowLeft' && currentPage > 1) { currentPage--; setMode('single'); }
+  if (e.key === 'ArrowRight' && currentPage < TITLES.length) { currentPage++; setMode('single'); }
+});
+
+printBtn.addEventListener('click', () => window.print());
+
+// Download self-contained HTML file
+downloadHtmlBtn.addEventListener('click', () => {
+  const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = answersVisible
+    ? 'Early_US_Presidents_Packet_With_Answers.html'
+    : 'Early_US_Presidents_Packet_Interactive.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+
+// Pure-JS Vector PDF 1.4 exporter: preserves exact layout, fonts, and sample-answer colors
+const WINANSI_MAP = {
+  0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94,
+  0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x00D7: 0xD7,
+  0x0026: 0x26, 0x2192: 0x3E, 0x2605: 0x2A
+};
+
+function encodeWinAnsiPdfLiteral(str) {
+  const out = [0x28]; // '('
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    let b = code <= 0xFF ? code : (WINANSI_MAP[code] || 0x3F);
+    if (b === 0x28 || b === 0x29 || b === 0x5C) {
+      out.push(0x5C, b);
+    } else if (b < 0x20) {
+      out.push(0x20);
+    } else {
+      out.push(b);
+    }
+  }
+  out.push(0x29); // ')'
+  return new Uint8Array(out);
+}
+
+function parseRgbToPdf(colorStr) {
+  const m = (colorStr || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (!m) return '0.07 0.07 0.07';
+  const r = (parseInt(m[1], 10) / 255).toFixed(3);
+  const g = (parseInt(m[2], 10) / 255).toFixed(3);
+  const b = (parseInt(m[3], 10) / 255).toFixed(3);
+  return r + ' ' + g + ' ' + b;
+}
+
+function pickPdfFont(cs) {
+  const ff = (cs.fontFamily || '').toLowerCase();
+  const fw = parseInt(cs.fontWeight, 10) || 400;
+  const fs = (cs.fontStyle || '').toLowerCase();
+  const isSans = ff.includes('arial') || ff.includes('helvetica') || ff.includes('century') ||
+                 ff.includes('segoe') || ff.includes('comic') || ff.includes('trebuchet') ||
+                 ff.includes('gill') || ff.includes('sans-serif');
+  const isBold = fw >= 600;
+  const isItalic = fs === 'italic' || ff.includes('script') || ff.includes('comic');
+  if (isSans) {
+    if (isBold && isItalic) return 'F7'; // Helvetica-BoldOblique
+    if (isBold) return 'F4'; // Helvetica-Bold
+    if (isItalic) return 'F6'; // Helvetica-Oblique
+    return 'F3'; // Helvetica
+  }
+  if (isBold) return 'F2'; // Times-Bold
+  if (isItalic) return 'F5'; // Times-Italic
+  return 'F1'; // Times-Roman
+}
+
+function isElementVisible(el) {
+  let cur = el;
+  while (cur && cur.nodeType === 1) {
+    const cs = getComputedStyle(cur);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+      return false;
+    }
+    cur = cur.parentElement;
+  }
+  return true;
+}
+
+function extractSheetPdfCommands(sheet) {
+  const sRect = sheet.getBoundingClientRect();
+  const sx = 612 / sRect.width;
+  const sy = 792 / sRect.height;
+  const toX = (x) => ((x - sRect.left) * sx).toFixed(2);
+  const toY = (y) => (792 - (y - sRect.top) * sy).toFixed(2);
+  const cmds = [];
+
+  // 1. Borders, subtle background fills, and boxes
+  const els = [sheet, ...sheet.querySelectorAll('*')];
+  for (const el of els) {
+    if (el.namespaceURI === 'http://www.w3.org/2000/svg') continue;
+    if (!isElementVisible(el)) continue;
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+
+    // Optional tinted fill for sample badges / sample drawing box
+    if (el.classList.contains('sample-drawing') || el.classList.contains('sample-badge')) {
+      const bg = parseRgbToPdf(cs.backgroundColor);
+      cmds.push(bg + ' rg ' + toX(r.left) + ' ' + toY(r.bottom) + ' ' + (r.width * sx).toFixed(2) + ' ' + (r.height * sy).toFixed(2) + ' re f');
+    }
+
+    const bwL = parseFloat(cs.borderLeftWidth) || 0;
+    const bwR = parseFloat(cs.borderRightWidth) || 0;
+    const bwT = parseFloat(cs.borderTopWidth) || 0;
+    const bwB = parseFloat(cs.borderBottomWidth) || 0;
+    const strokeRgb = parseRgbToPdf(cs.borderBottomColor || cs.borderLeftColor || 'rgb(34,34,34)');
+
+    if (bwL > 0 && bwR > 0 && bwT > 0 && bwB > 0) {
+      cmds.push((bwL * sx).toFixed(2) + ' w ' + strokeRgb + ' RG');
+      cmds.push(toX(r.left) + ' ' + toY(r.bottom) + ' ' + (r.width * sx).toFixed(2) + ' ' + (r.height * sy).toFixed(2) + ' re S');
+    } else {
+      if (bwL > 0) {
+        cmds.push((bwL * sx).toFixed(2) + ' w ' + strokeRgb + ' RG ' + toX(r.left) + ' ' + toY(r.top) + ' m ' + toX(r.left) + ' ' + toY(r.bottom) + ' l S');
+      }
+      if (bwR > 0) {
+        cmds.push((bwR * sx).toFixed(2) + ' w ' + strokeRgb + ' RG ' + toX(r.right) + ' ' + toY(r.top) + ' m ' + toX(r.right) + ' ' + toY(r.bottom) + ' l S');
+      }
+      if (bwT > 0) {
+        cmds.push((bwT * sy).toFixed(2) + ' w ' + strokeRgb + ' RG ' + toX(r.left) + ' ' + toY(r.top) + ' m ' + toX(r.right) + ' ' + toY(r.top) + ' l S');
+      }
+      if (bwB > 0) {
+        cmds.push((bwB * sy).toFixed(2) + ' w ' + strokeRgb + ' RG ' + toX(r.left) + ' ' + toY(r.bottom) + ' m ' + toX(r.right) + ' ' + toY(r.bottom) + ' l S');
+      }
+    }
+
+    if ((cs.textDecorationLine || '').includes('underline')) {
+      const uy = r.bottom - 1.5;
+      cmds.push('0.75 w 0.07 0.07 0.07 RG ' + toX(r.left) + ' ' + toY(uy) + ' m ' + toX(r.right) + ' ' + toY(uy) + ' l S');
+    }
+
+    if (el.tagName === 'LI') {
+      const parent = el.parentElement;
+      const pcs = getComputedStyle(parent);
+      const fontPt = (parseFloat(cs.fontSize) || 15) * sy;
+      const firstLineTop = r.top;
+      const markerY = 792 - (firstLineTop - sRect.top + (parseFloat(cs.fontSize) || 15) * 0.85) * sy;
+      if (parent.tagName === 'OL') {
+        const num = Array.from(parent.children).indexOf(el) + 1;
+        const markerX = (r.left - sRect.left) * sx - 16;
+        cmds.push({ textCmd: true, font: 'F1', size: fontPt, color: '0.07 0.07 0.07', x: markerX, y: markerY, text: num + '.' });
+      } else if (parent.tagName === 'UL') {
+        const cx = (r.left - sRect.left) * sx - 10;
+        const cy = markerY + fontPt * 0.3;
+        const rad = 1.8;
+        if (pcs.listStyleType === 'circle') {
+          cmds.push('0.7 w 0.1 0.1 0.1 RG ' + (cx - rad).toFixed(2) + ' ' + (cy - rad).toFixed(2) + ' ' + (rad * 2).toFixed(2) + ' ' + (rad * 2).toFixed(2) + ' re S');
+        } else {
+          cmds.push('0.1 0.1 0.1 rg ' + (cx - rad).toFixed(2) + ' ' + (cy - rad).toFixed(2) + ' ' + (rad * 2).toFixed(2) + ' ' + (rad * 2).toFixed(2) + ' re f');
+        }
+      }
+    }
+  }
+
+  // 2. Text runs (including SVG text labels when visible!)
+  const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const raw = node.nodeValue;
+    if (!raw || !raw.trim()) continue;
+    const parentEl = node.parentElement;
+    if (!parentEl || !isElementVisible(parentEl)) continue;
+    const cs = getComputedStyle(parentEl);
+
+    const font = pickPdfFont(cs);
+    const fontPx = parseFloat(cs.fontSize) || 15;
+    const fontPt = fontPx * sy;
+    const colorRgb = parseRgbToPdf(
+      parentEl.namespaceURI === 'http://www.w3.org/2000/svg' ? (cs.fill || cs.color) : cs.color
+    );
+
+    // Handle SVG <text> as a single positioned run
+    if (parentEl.namespaceURI === 'http://www.w3.org/2000/svg') {
+      const rect = parentEl.getBoundingClientRect();
+      if (rect.width <= 0 && rect.height <= 0) continue;
+      cmds.push({
+        textCmd: true,
+        font,
+        size: fontPt * 0.85,
+        color: colorRgb,
+        x: (rect.left - sRect.left) * sx,
+        y: 792 - (rect.bottom - sRect.top - fontPx * 0.15) * sy,
+        text: raw.trim()
+      });
+      continue;
+    }
+
+    const tokenRegex = /\S+\s*/g;
+    let m;
+    let currentLine = null;
+    const range = document.createRange();
+
+    while ((m = tokenRegex.exec(raw)) !== null) {
+      const start = m.index;
+      const trimmedEnd = start + m[0].trimEnd().length;
+      if (trimmedEnd <= start) continue;
+
+      range.setStart(node, start);
+      range.setEnd(node, trimmedEnd);
+      const rect = range.getBoundingClientRect();
+      if (rect.width <= 0 && rect.height <= 0) continue;
+
+      if (!currentLine || Math.abs(rect.top - currentLine.top) > fontPx * 0.45) {
+        if (currentLine) cmds.push(currentLine);
+        currentLine = {
+          textCmd: true,
+          font,
+          size: fontPt,
+          color: colorRgb,
+          x: (rect.left - sRect.left) * sx,
+          y: 792 - (rect.top - sRect.top + fontPx * 0.85) * sy,
+          top: rect.top,
+          text: m[0]
+        };
+      } else {
+        currentLine.text += m[0];
+      }
+    }
+    if (currentLine) cmds.push(currentLine);
+  }
+
+  return cmds;
+}
+
+function buildVectorPdfBlob() {
+  const prevMode = mode;
+  const prevZoom = zoomSelect.value;
+
+  if (mode !== 'scroll') setMode('scroll');
+  zoomSelect.value = '1';
+  document.querySelectorAll('.page-wrap').forEach((wrap) => {
+    wrap.classList.remove('hidden');
+    const scaler = wrap.querySelector('.sheet-scaler');
+    const sheet = wrap.querySelector('.page-sheet');
+    scaler.style.width = (8.5 * 96) + 'px';
+    scaler.style.height = (11 * 96) + 'px';
+    sheet.style.transform = 'none';
+  });
+
+  const sheets = Array.from(document.querySelectorAll('.page-sheet'));
+  const pageCmdLists = sheets.map(extractSheetPdfCommands);
+
+  zoomSelect.value = prevZoom;
+  setMode(prevMode);
+
+  const enc = new TextEncoder();
+  const chunks = [];
+  let offset = 0;
+  const offsets = [0];
+
+  function pushBytes(u8) { chunks.push(u8); offset += u8.length; }
+  function pushStr(s) { pushBytes(enc.encode(s)); }
+  function startObj(id) { offsets[id] = offset; pushStr(id + ' 0 obj\n'); }
+  function endObj() { pushStr('\nendobj\n'); }
+
+  pushStr('%PDF-1.4\n');
+  pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+  const fontDefs = [
+    ['F1', 'Times-Roman'],
+    ['F2', 'Times-Bold'],
+    ['F3', 'Helvetica'],
+    ['F4', 'Helvetica-Bold'],
+    ['F5', 'Times-Italic'],
+    ['F6', 'Helvetica-Oblique'],
+    ['F7', 'Helvetica-BoldOblique'],
+  ];
+
+  const n = pageCmdLists.length;
+  const firstPageObj = 3 + fontDefs.length;
+  const kidRefs = [];
+  for (let i = 0; i < n; i++) kidRefs.push((firstPageObj + i * 2) + ' 0 R');
+
+  startObj(1);
+  pushStr('<< /Type /Catalog /Pages 2 0 R >>');
+  endObj();
+
+  startObj(2);
+  pushStr('<< /Type /Pages /Count ' + n + ' /Kids [ ' + kidRefs.join(' ') + ' ] >>');
+  endObj();
+
+  fontDefs.forEach(([alias, baseFont], idx) => {
+    startObj(3 + idx);
+    pushStr('<< /Type /Font /Subtype /Type1 /BaseFont /' + baseFont + ' /Encoding /WinAnsiEncoding >>');
+    endObj();
+  });
+
+  const fontDict = '/Font << ' + fontDefs.map(([a], i) => '/' + a + ' ' + (3 + i) + ' 0 R').join(' ') + ' >>';
+
+  for (let i = 0; i < n; i++) {
+    const pageId = firstPageObj + i * 2;
+    const contentId = pageId + 1;
+
+    const sChunks = [];
+    let sLen = 0;
+    const addS = (u8) => { sChunks.push(u8); sLen += u8.length; };
+    const addStr = (s) => addS(enc.encode(s));
+
+    for (const item of pageCmdLists[i]) {
+      if (typeof item === 'string') {
+        addStr(item + '\n');
+      } else {
+        const col = item.color || '0.07 0.07 0.07';
+        addStr('BT ' + col + ' rg /' + item.font + ' ' + item.size.toFixed(2) + ' Tf 1 0 0 1 ' +
+               item.x.toFixed(2) + ' ' + item.y.toFixed(2) + ' Tm ');
+        addS(encodeWinAnsiPdfLiteral(item.text.trimEnd()));
+        addStr(' Tj ET\n');
+      }
+    }
+
+    startObj(pageId);
+    pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 612 792 ] /Resources << ' + fontDict + ' >> /Contents ' + contentId + ' 0 R >>');
+    endObj();
+
+    startObj(contentId);
+    pushStr('<< /Length ' + sLen + ' >>\nstream\n');
+    for (const c of sChunks) pushBytes(c);
+    pushStr('\nendstream');
+    endObj();
+  }
+
+  const xrefOffset = offset;
+  const totalObjs = firstPageObj + n * 2;
+  pushStr('xref\n0 ' + totalObjs + '\n');
+  pushStr('0000000000 65535 f \n');
+  for (let id = 1; id < totalObjs; id++) {
+    pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr('trailer\n<< /Size ' + totalObjs + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF\n');
+
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+downloadBtn.addEventListener('click', () => {
+  downloadBtn.disabled = true;
+  const old = downloadBtn.textContent;
+  downloadBtn.textContent = 'Building Vector PDF...';
+  setTimeout(() => {
+    try {
+      const blob = buildVectorPdfBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = answersVisible
+        ? 'Early_US_Presidents_Packet_With_Answers.pdf'
+        : 'Early_US_Presidents_Packet.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } finally {
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = old;
+    }
+  }, 30);
+});
+
+syncAnswerButtons();
+applyZoom();
+</script>
+</body>
+</html>
